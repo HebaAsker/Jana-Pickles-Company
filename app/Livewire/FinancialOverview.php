@@ -58,7 +58,7 @@ class FinancialOverview extends Component
         $this->sellInvoices = SaleInvoice::whereDate('created_at', $date)->get();
 
         // Fetching the sell invoices
-        $this->salaries = Salary::whereDate('month', $date)->get();
+        $this->salaries = Salary::whereDate('week', $date)->get();
 
         // Calculating totals
         $this->totalRevenue = $this->revenues->sum('price') + $this->sellInvoices->sum('total_amount');

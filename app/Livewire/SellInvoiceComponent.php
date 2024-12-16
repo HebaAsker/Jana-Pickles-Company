@@ -31,14 +31,18 @@ class SellInvoiceComponent extends Component
         $this->button_config = __('keywords.add_product');
         $this->customerNames = Client::all();
         $this->categories = ProductCategory::all();
-        $this->products = Product::all();
+        $this->products = [];
     }
+    public function updatedCategory() 
+    {
+        $this->products = [];
+        $this->products = Product::where('category_id',$this->category)->get(); 
 
+    }
 
     public function updatedProduct($value)
     {
         $product = Product::find($value);
-        $this->price = $product->price;
         $this->actule_quantity = $product->quantity;
 
         foreach ($this->addedProducts as $x) {

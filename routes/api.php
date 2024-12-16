@@ -21,6 +21,6 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
-Route::get('/clients', [DoctorController::class, 'index']);
+Route::post('/clients', [DoctorController::class, 'index']);
 // Payment print route 
 Route::post('payment/print/{payment}', [PaymentController::class, 'print'])->name('payment.print');

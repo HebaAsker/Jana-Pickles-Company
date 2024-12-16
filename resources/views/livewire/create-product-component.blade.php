@@ -1,7 +1,11 @@
 <div>
-    <form wire:submit.prevent="save">
-        @csrf
+    <!-- Button trigger modal -->
+    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addquantitymodal">
+        {{ __('Add Quantity to Product') }}
+    </button>
 
+    <!-- Form to Add a New Product -->
+    <form wire:submit.prevent="save">
         <!-- Category Field -->
         <div class="form-group mb-4">
             <label>{{ __('keywords.product.category') }}</label>
@@ -19,28 +23,8 @@
         <!-- Product Name Field -->
         <div class="form-group mb-4">
             <label>{{ __('keywords.product.name') }}</label>
-            <div>
-                <select wire:model="name" class="form-control" @if($addNewProduct) disabled @endif>
-                    <option value="">{{ __('keywords.product.select_product') }}</option>
-                    @foreach ($products as $product)
-                        <option value="{{ $product->name }}">{{ $product->name }}</option>
-                    @endforeach
-                </select>
-                @if (!$addNewProduct)
-                    <button type="button" wire:click="$set('addNewProduct', true)" class="btn btn-link mt-2">
-                        {{ __('keywords.product.add_new') }}
-                    </button>
-                @endif
-            </div>
-
-            @if ($addNewProduct)
-                <input type="text" placeholder="{{ __('keywords.product.name') }}" class="form-control mt-2" wire:model="newProductName">
-            @endif
-
+            <input type="text" wire:model="name" class="form-control" required>
             @error('name')
-                <small class="text-danger">{{ $message }}</small>
-            @enderror
-            @error('newProductName')
                 <small class="text-danger">{{ $message }}</small>
             @enderror
         </div>
@@ -57,4 +41,61 @@
         <!-- Submit Button -->
         <button type="submit" class="btn btn-primary">{{ __('keywords.product.add_product') }}</button>
     </form>
+
+    <!-- Modal to Add Quantity to Existing Product -->
+    <div class="modal fade" wire:ignore.self  id="addquantitymodal" tabindex="-1" role="dialog" aria-labelledby="addQuantityModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addQuantityModalLabel">{{ __('Add Quantity') }}</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <!-- Category Field -->
+                    <div class="form-group mb-4">
+                        <label>{{ __('keywords.product.category') }}</label>
+                        <select wire:model.live="addcategory" class="form-control" required>
+                            <option value="0">{{ __('keywords.product.select_category') }}</option>
+                            @foreach ($categories as $category)
+                                <option value="{{ $category->id }}">{{ $category->name }}</option>
+                            @endforeach
+                        </select>
+                        @error('addcategory')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror
+                    </div>
+
+                    <!-- Product Name Field -->
+                    <div class="form-group mb-4">
+                        <label>{{ __('keywords.product.name') }}</label>
+                        <select wire:model="add_product" class="form-control" required>
+                            <option value="">{{ __('keywords.product.select_product') }}</option>
+                            @foreach ($products as $product)
+                                <option value="{{ $product->id }}" wire:key="product-{{ $product->id }}">{{ $product->name }}</option>
+                            @endforeach
+                        </select>
+                        @error('add_product')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror
+                    </div>
+
+                    <!-- Quantity Field -->
+                    <div class="form-group mb-4">
+                        <label>{{ __('keywords.product.quantity') }}</label>
+                        <input type="number" wire:model.live="add_quantity" class="form-control" required>
+                        @error('add_quantity')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button wire:click="addQuantity" class="btn btn-primary">{{ __('Add Quantity') }}</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('Close') }}</button>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

@@ -22,7 +22,6 @@ Route::name('admin.')
     ->prefix(LaravelLocalization::setLocale() . '/')
     ->middleware(['localeSessionRedirect', 'localizationRedirect', 'localeViewPath'])
     ->group(function () {
-        Route::middleware(['role:admin'])->group(function () {
             Route::get('/', fn() => view('admin.index'))->name('index');
 
             // Resource Routes
@@ -56,28 +55,15 @@ Route::name('admin.')
             Route::get('/client/{client}/edit/profile/{client_profile}', [ClientController::class, 'edit_profile'])->name('profile.edit');
             Route::post('/profile/store/{client}', [ClientController::class, 'store_profile'])->name('profile.store');
             Route::put('/client/{client}/edit/profile/{client_profile}', [ClientController::class, 'update_profile'])->name('profile.update');
-            //Sessions
-            Route::get('/session/create/{client}', [ClientController::class, 'create_session'])->name('session.create');
-            Route::get('/client/{client}/edit/session/{client_profile}', [ClientController::class, 'edit_profile'])->name('session.edit');
-            Route::post('/session/store/{client}', [ClientController::class, 'store_session'])->name('session.store');
-            Route::put('/client/{client}/edit/session/{client_profile}', [ClientController::class, 'update_profile'])->name('session.update');
-            Route::delete('sessions/{session}', [SessionController::class, 'destroy_session'])->name('session.destroy');
-
+            Route::get('sell-product', [InvoiceController::class, 'sellpage'])->name('sell-invoice');
+            Route::get('/sell-invoices', [InvoiceController::class, 'showSellInvoices'])->name('invoices.sell.index');
+            Route::get('/sell-invoices/{id}', [InvoiceController::class, 'showSellInvoiceProducts'])->name('invoices.sell.show');
             // Livewire Update Route
             Livewire::setUpdateRoute(function ($handle) {
                 return Route::post('/livewire/update', $handle);
             });
+            require __DIR__ . '/auth.php';
         });
 
-        require __DIR__ . '/auth.php';
-    });
-
-
-    Route::group(['middleware' => ['role:cashier']], function () {
-        // Invoice Routes
-        Route::get('sell-product', [InvoiceController::class, 'sellpage'])->name('sell-invoice');
-        Route::get('/sell-invoices', [InvoiceController::class, 'showSellInvoices'])->name('invoices.sell.index');
-        Route::get('/sell-invoices/{id}', [InvoiceController::class, 'showSellInvoiceProducts'])->name('invoices.sell.show');
-    });
 
 // End admin routes
