@@ -62,7 +62,6 @@ class FinancialOverview extends Component
 
         // Calculating totals
         $this->totalRevenue = $this->revenues->sum('price') + $this->sellInvoices->sum('total_amount');
-        $this->totalExpenses = $this->expenses->sum('price') + $this->purchaseInvoices->sum('total_amount') + $this->salaries->sum('amount');
         $this->balance = $this->totalRevenue - $this->totalExpenses;
     }
 
