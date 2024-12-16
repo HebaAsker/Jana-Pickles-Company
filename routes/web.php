@@ -73,11 +73,12 @@ Route::name('admin.')
     });
 
 
-    Route::group(['middleware' => ['role:cashier']], function () {
+    Route::group(['middleware' => ['role:admin|cashier']], function () {
         // Invoice Routes
-        Route::get('sell-product', [InvoiceController::class, 'sellpage'])->name('sell-invoice');
-        Route::get('/sell-invoices', [InvoiceController::class, 'showSellInvoices'])->name('invoices.sell.index');
-        Route::get('/sell-invoices/{id}', [InvoiceController::class, 'showSellInvoiceProducts'])->name('invoices.sell.show');
+        Route::get('sell-product', [InvoiceController::class, 'sellpage'])->name('admin.sell-invoice');
+        Route::get('/sell-invoices', [InvoiceController::class, 'showSellInvoices'])->name('admin.invoices.sell.index');
+        Route::get('/sell-invoices/{id}', [InvoiceController::class, 'showSellInvoiceProducts'])->name('admin.invoices.sell.show');
     });
+
 
 // End admin routes

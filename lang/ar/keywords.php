@@ -433,7 +433,7 @@ return [
     'reports' => [
         'dayreport' => 'تقرير اليوم',
         'title' => 'عنوان التقرير',
-        'userreports' => 'تقارير العملاء',
+        'userreports' => 'ملخص اليوم',
         'sales_report' => 'تقرير المبيعات',
         'expenses_report' => 'تقرير المصروفات',
     ],

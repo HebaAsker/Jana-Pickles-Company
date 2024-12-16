@@ -107,7 +107,7 @@
                                 <td class="text-center">{{ 'مرتبات' }}</td>
                                 <td class="text-center">{{ 'مرتبات' }}</td>
                                 <td class="text-center">{{ number_format($salary->amount, 2) }}</td>
-                                <td class="text-center">{{ $salary->month->format('Y-m') }}</td>
+                                <td class="text-center">{{ $salary->week->format('Y-m') }}</td>
                                 <td class="text-center">{{ 'مرتبات' }}</td>
                             </tr>
                         @endforeach
