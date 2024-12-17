@@ -427,6 +427,7 @@ return [
         'updated' => 'تم تحديث المنتج بنجاح',
         'select_product' => 'اختر منتج',
         'add_new' => 'اضف منتج جديد',
+        'add_quantity' => 'اضف كمية للمنتج',
     ],
 
     // Reports
