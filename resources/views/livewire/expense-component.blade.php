@@ -20,6 +20,20 @@
                                 </div>
                             </div>
                             <div class="col-md-12">
+                                <div class="form-group mb-4">
+                                    <label>{{ __('keywords.salary.employee') }}</label>
+                                    <select name="employee_id" class="form-control" required>
+                                        <option value="">{{ __('keywords.salary.select_employee') }}</option>
+                                        @foreach ($employees as $employee)
+                                            <option value="{{ $employee->id }}">{{ $employee->name }}</option>
+                                        @endforeach
+                                    </select>
+                                    @error('employee_id')
+                                        <small class="text-danger">{{ $message }}</small>
+                                    @enderror
+                                </div>
+                            </div>
+                            <div class="col-md-12">
                                 <div class="form-group mb-4" id="price-field">
                                     <label>{{ __('keywords.expense.price') }}</label>
                                     <input placeholder="{{ __('keywords.expense.price') }}" name="price" type="number" step="0.01" class="form-control" id="priceInput" required>
@@ -31,7 +45,7 @@
                             <div class="col-md-12">
                                 <div class="form-group mb-4" id="note-field">
                                     <label>{{ __('keywords.expense.note') }}</label>
-                                    <input placeholder="{{ __('keywords.expense.note') }}" name="note" type="text" step="0.01" class="form-control" id="noteInput" required>
+                                    <input placeholder="{{ __('keywords.expense.note') }}" name="note" type="text" step="0.01" class="form-control" id="noteInput">
                                     @error('note')
                                         <small class="text-danger">{{ $message }}</small>
                                     @enderror

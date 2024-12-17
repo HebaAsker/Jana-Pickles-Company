@@ -37,7 +37,7 @@
 
         <!-- Quantity Field -->
         <div class="form-group mb-4">
-            <label>{{ __('keywords.product.quantity') ." ". " (الكمية المتاحة 222) " }}</label>
+            <label>{{ __('keywords.product.quantity') }}</label>
             <input type="number" wire:model.live="add_quantity" class="form-control" required>
             @error('add_quantity')
             <small class="text-danger">{{ $message }}</small>

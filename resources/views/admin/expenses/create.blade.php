@@ -1,6 +1,6 @@
 @extends('admin.master')
 
-@section('title', __('keywords.expense_services.add_new_service'))
+@section('title', __('keywords.expense.add_new_expense'))
 
 @section('content')
 <div class="container-fluid">

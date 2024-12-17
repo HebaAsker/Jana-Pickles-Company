@@ -24,6 +24,8 @@ return [
     'pt' => 'علاج طبيعى',
     'select_product_category' => 'اختر فئة المنتج',
     'view_details' => 'عرض التفاصيل',
+    'revenues.index' => 'جدول الإيرادات',
+    'add_new_revenue' => 'فاتورة ايرادات جديدة',
 
     'no_low_stock_products'=>'جميع المنتجات كمياتها كبيره لا داعي للقلق',
 
@@ -55,6 +57,7 @@ return [
     'delete' => 'حذف',
     'total_invoice' => 'إجمالي الفاتورة',
     'save_invoice' => 'حفظ الفاتورة',
+    'created_at' => 'تم انشائها بتاريخ',
 
     // Buy Invoice Component
     'purchase_invoice' => 'فاتورة شراء',
@@ -93,6 +96,8 @@ return [
         'invoices' => 'الفواتير',
         'reports' => 'تقارير',
         'services' => 'الخدمات',
+        'The_treasury' =>'الخزينة',
+        'treasury_categories' =>'فئات الخزينة',
     ],
 
     // Settings Page
@@ -148,7 +153,7 @@ return [
         'deleted' => 'تم حذف المصروف بنجاح',
         'error_creation' => 'حدث خطأ أثناء إنشاء المصروف.',
         'error_update' => 'حدث خطأ أثناء تحديث المصروف.',
-        'note' => 'اضف ملاحظه'
+        'note' => ' ملاحظه'
     ],
 
     // Salary

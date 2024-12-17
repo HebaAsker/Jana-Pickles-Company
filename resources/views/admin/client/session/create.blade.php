@@ -41,7 +41,7 @@
                                 <div class="col-md-12">
                                     <label for="notes">{{ __('keywords.client.session_notes') }}</label>
                                     <input type="text" id="notes" name="notes" class="form-control"
-                                        placeholder="{{ __('keywords.client.session_notes') }}" required>
+                                        placeholder="{{ __('keywords.client.session_notes') }}">
                                 </div>
                             </div>
 

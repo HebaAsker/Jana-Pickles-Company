@@ -47,6 +47,8 @@ class CreateProductComponent extends Component
                 'quantity' => $this->quantity,
             ]);
 
+            return redirect()->to(route('admin.products.index'));
+
             session()->flash('success', __('keywords.product.added'));
         } catch (\Exception $e) {
             session()->flash('error', __('An error occurred while processing the product.'));

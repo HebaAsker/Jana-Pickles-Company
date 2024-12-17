@@ -33,10 +33,10 @@ class SellInvoiceComponent extends Component
         $this->categories = ProductCategory::all();
         $this->products = [];
     }
-    public function updatedCategory() 
+    public function updatedCategory()
     {
         $this->products = [];
-        $this->products = Product::where('category_id',$this->category)->get(); 
+        $this->products = Product::where('category_id',$this->category)->get();
 
     }
 
@@ -136,8 +136,12 @@ class SellInvoiceComponent extends Component
             }
         }
 
+
         $this->reset(['addedProducts', 'customerName']);
         $this->dispatch('notify', ['type' => 'success', 'message' => __('keywords.invoice_saved')]);
+
+        return redirect()->to(route('admin.invoices.sell.index'));
+
     }
 
     public function render()

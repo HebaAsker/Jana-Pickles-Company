@@ -36,10 +36,11 @@ class ExpenseController extends Controller
         $request->validate([
             'category_id' => 'required|exists:expense_categories,id',
             'price' => 'required|numeric|min:0',
+            'note' => 'nullable|string'
         ]);
 
         try {
-            Expense::create($request->only('category_id', 'price','note'));
+            Expense::create($request->only('category_id', 'price','note','employee_id'));
             return redirect()->route('admin.expenses.index')->with('success', __('keywords.expense.created'));
         } catch (\Exception $e) {
             return back()->withErrors(['error' => __('keywords.expense.error_creation')]);
@@ -62,10 +63,11 @@ class ExpenseController extends Controller
         $request->validate([
             'category_id' => 'required|exists:expense_categories,id',
             'price' => 'required|numeric|min:0',
+            'note' => 'nullable|string'
         ]);
 
         try {
-            $expense->update($request->only('category_id', 'price','note'));
+            $expense->update($request->only('category_id', 'price','note','employee_id'));
             return redirect()->route('admin.expenses.index')->with('success', __('keywords.expense.updated'));
         } catch (\Exception $e) {
             return back()->withErrors(['error' => __('keywords.expense.error_update')]);

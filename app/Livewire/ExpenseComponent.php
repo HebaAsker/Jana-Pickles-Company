@@ -2,20 +2,30 @@
 
 namespace App\Livewire;
 
-use App\Models\ExpenseCategory;
-use App\Models\ExpenseService;
 use Livewire\Component;
+use App\Models\Employee;
+use App\Models\ExpenseService;
+use App\Models\ExpenseCategory;
 
 class ExpenseComponent extends Component
 {
     public $categories;
-    public $services;
+    public $employees;
     public $selectedCategory = null;
 
     public function mount()
     {
         $this->categories = ExpenseCategory::all();
+        $this->employees = Employee::all();
     }
+
+    public function updatedCategory()
+    {
+        $this->employees = [];
+        $this->employees = Employee::where('category_id',$this->expencesCategory)->get();
+
+    }
+
     public function render()
     {
         return view('livewire.expense-component', get_defined_vars());

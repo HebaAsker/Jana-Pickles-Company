@@ -2,24 +2,22 @@
 
 namespace App\Livewire;
 
-use App\Models\Product;
 use App\Models\SaleInvoice;
 use App\Models\SaleInvoiceProduct;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class AllSalesInvoicesComponent extends Component
 {
-    public $invoices = [];
+    use WithPagination; // Enable pagination
+
     public $showProductsForInvoiceId = null;
+
+    protected $paginationTheme = 'bootstrap'; // Optional: Set Bootstrap pagination theme
 
     public function mount()
     {
-        $this->loadInvoices();
-    }
-
-    public function loadInvoices()
-    {
-        $this->invoices = SaleInvoice::with('products')->get();
+        // No need to load invoices here; handled by pagination
     }
 
     public function removeInvoice($id)
@@ -45,19 +43,26 @@ class AllSalesInvoicesComponent extends Component
             }
 
             $invoice->delete();
-            $this->loadInvoices();
+            $this->loadInvoices(); // Reload invoices after deletion
         }
     }
+
     public function toggleProducts($invoiceId)
     {
         if ($this->showProductsForInvoiceId === $invoiceId) {
-            $this->showProductsForInvoiceId = null; // إغلاق المنتجات إذا كانت مفتوحة
+            $this->showProductsForInvoiceId = null; // Close products if open
         } else {
-            $this->showProductsForInvoiceId = $invoiceId; // فتح المنتجات
+            $this->showProductsForInvoiceId = $invoiceId; // Open products
         }
     }
+
     public function render()
     {
-        return view('livewire.all-sales-invoices-component');
+        // Use pagination with the SaleInvoice model
+        $invoices = SaleInvoice::with('products')->paginate(10);
+
+        return view('livewire.all-sales-invoices-component', [
+            'invoices' => $invoices // Pass paginated invoices to the view
+        ]);
     }
 }

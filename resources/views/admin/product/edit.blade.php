@@ -48,15 +48,6 @@
                                 </div>
                             </div>
 
-                            <div class="col-md-12">
-                                <div class="form-group mb-4">
-                                    <label>{{ __('keywords.product.price') }}</label>
-                                    <input placeholder="{{ __('keywords.product.price') }}" name="price" type="number" step="0.01" class="form-control" value="{{ old('price', $product->price) }}" required>
-                                    @error('price')
-                                        <small class="text-danger">{{ $message }}</small>
-                                    @enderror
-                                </div>
-                            </div>
 
                             <div class="col-md-12">
                                 <button type="submit" class="btn mb-2 btn-primary">{{ __('keywords.save') }}</button>

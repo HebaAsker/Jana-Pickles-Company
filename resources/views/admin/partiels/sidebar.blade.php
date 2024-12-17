@@ -99,9 +99,8 @@
         </ul>
 
 
-        {{-- Expenses Start --}}
         <h5 class="nav-heading mt-4 mb-1 d-flex align-items-center">
-            <span>{{ __('keywords.sidebar.expenses') }}</span>
+            <span>{{ __('keywords.sidebar.The_treasury') }}</span>
         </h5>
         <ul class="navbar-nav flex-fill w-100 mb-2">
 
@@ -111,7 +110,7 @@
                 {{-- change href value with the id value of the ul to toggle it  --}}
                 <a class="dropdown-toggle nav-link" data-toggle="collapse" href="#Ecategory">
                     <i class="fe fe-database fe-16"></i>
-                    <span class="ml-3 item-text">{{ __('keywords.sidebar.expenses_categories') }}</span>
+                    <span class="ml-3 item-text">{{ __('keywords.sidebar.treasury_categories') }}</span>
                 </a>
                 <ul class="collapse list-unstyled pl-4 w-100" id="Ecategory">
                     <li class="nav-item">
@@ -149,58 +148,29 @@
                     </li>
                 </ul>
             </li>
-        </ul>
-
-
-
-        {{-- Revenues Start --}}
-        <h5 class="nav-heading mt-4 mb-1 d-flex align-items-center">
-            <span>{{ __('keywords.sidebar.revenues') }}</span>
-        </h5>
-        <ul class="navbar-nav flex-fill w-100 mb-2">
-
-            {{-- Categories --}}
+            {{-- revenues --}}
             <li class="nav-item dropdown">
-                <a class="dropdown-toggle nav-link" data-toggle="collapse" href="#Rcategory">
-                    <i class="fe fe-database fe-16"></i>
-                    <span class="ml-3 item-text">{{ __('keywords.sidebar.revenues_categories') }}</span>
-                </a>
-                <ul class="collapse list-unstyled pl-4 w-100" id="Rcategory">
-                    <li class="nav-item">
-                        <a class="nav-link pl-3" href="{{ route('admin.category.index') }}">
-                            <span class="ml-1 item-text">{{ __('keywords.category.all') }}</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link pl-3" href="{{ route('admin.category.create') }}">
-                            <span class="ml-1 item-text">{{ __('keywords.category.add_new_category') }}</span>
-                        </a>
-                    </li>
-                </ul>
-            </li>
-
-            {{-- Payments --}}
-            <li class="nav-item dropdown">
-                <a class="dropdown-toggle nav-link" data-toggle="collapse" href="#payments">
+                <a class="dropdown-toggle nav-link" data-toggle="collapse" href="#Revenues">
                     <i class="fe fe-codesandbox fe-16"></i>
-                    <span class="ml-3 item-text">{{ __('keywords.sidebar.payment') }}</span>
+                    <span class="ml-3 item-text">{{ __('keywords.sidebar.revenues') }}</span>
                 </a>
-                <ul class="collapse list-unstyled pl-4 w-100" id="payments">
+                <ul class="collapse list-unstyled pl-4 w-100" id="Revenues">
                     {{-- Services Table --}}
                     <li class="nav-item">
-                        <a class="nav-link pl-3" href="{{ route('admin.payment.index') }}">
-                            <span class="ml-1 item-text">{{ __('keywords.payment.name') }}</span>
+                        <a class="nav-link pl-3" href="{{ route('admin.expenses.index') }}">
+                            <span class="ml-1 item-text">{{ __('keywords.revenues.index') }}</span>
                         </a>
                     </li>
                     {{-- Add New Service --}}
                     <li class="nav-item">
-                        <a class="nav-link pl-3" href="{{ route('admin.payment.create') }}">
-                            <span class="ml-1 item-text">{{ __('keywords.payment.add') }}</span>
+                        <a class="nav-link pl-3" href="{{ route('admin.expenses.create') }}">
+                            <span class="ml-1 item-text">{{ __('keywords.add_new_revenue') }}</span>
                         </a>
                     </li>
                 </ul>
             </li>
         </ul>
+
 
 
         {{-- Products Start --}}

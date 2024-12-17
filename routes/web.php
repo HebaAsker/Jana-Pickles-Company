@@ -39,13 +39,14 @@ Route::name('admin.')
                         'absences' => AbsenceController::class,
                         'vacations' => VacationController::class,
                     ]);
-        
-        
+
+                    Route::get('payment/{payment_id}', [PaymentController::class, 'print'])->name('payment.print');
+
                     // Reports and Settings Routes
                     Route::get('reports/DayReport', [FinancialController::class, 'index'])->name('reports.dayreport');
                     Route::get('/settings', [ClinicInformationController::class, 'showSettingsForm'])->name('clinic.settings');
                     Route::post('/settings', [ClinicInformationController::class, 'storeSettings'])->name('clinic.settings.store');
-        
+
                     // Report Routes
                     Route::get('/reports/create/{client}', [ReportController::class, 'create'])->name('reports.create');
                     Route::post('/reports/store/{client}', [ReportController::class, 'store'])->name('reports.store');
@@ -56,13 +57,13 @@ Route::name('admin.')
                     Route::get('/client/{client}/edit/profile/{client_profile}', [ClientController::class, 'edit_profile'])->name('profile.edit');
                     Route::post('/profile/store/{client}', [ClientController::class, 'store_profile'])->name('profile.store');
                     Route::put('/client/{client}/edit/profile/{client_profile}', [ClientController::class, 'update_profile'])->name('profile.update');
-                    
+
                 });
-    
+
                 Route::get('sell-product', [InvoiceController::class, 'sellpage'])->name('sell-invoice');
                 Route::get('/sell-invoices', [InvoiceController::class, 'showSellInvoices'])->name('invoices.sell.index');
                 Route::get('/sell-invoices/{id}', [InvoiceController::class, 'showSellInvoiceProducts'])->name('invoices.sell.show');
-                
+
             });
             // Livewire Update Route
             Livewire::setUpdateRoute(function ($handle) {
@@ -71,5 +72,5 @@ Route::name('admin.')
             require __DIR__ . '/auth.php';
         });
 
-        
+
 // End admin routes
