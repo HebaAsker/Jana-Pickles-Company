@@ -283,7 +283,7 @@
             </li>
 
         </ul>
-        @if (Auth::user()->role == 'doctor')
+        @if (Auth::user()->role == 'admin')
             {{-- Reports Start --}}
             <h5 class="nav-heading mt-4 mb-1 d-flex align-items-center">
                 <span>{{ __('keywords.sidebar.reports') }}</span>

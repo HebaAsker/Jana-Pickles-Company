@@ -7,8 +7,11 @@
 
     <div class="wrapper">
         @include('admin.partiels.navbar')
-
-        @include('admin.partiels.sidebar')
+        @if (Auth::user()->role == "admin")
+            @include('admin.partiels.sidebar')
+        @else 
+            @include('cashier.partiels.sidebar')
+        @endif
 
         <main role="main" class="main-content">
             @yield('content')

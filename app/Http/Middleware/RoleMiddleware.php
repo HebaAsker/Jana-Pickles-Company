@@ -20,7 +20,7 @@ class RoleMiddleware
             return $next($request);
         }
 
-        return redirect()->route('admin.login');
+        return redirect()->route('admin.sell-invoice');
     }
 
 }
