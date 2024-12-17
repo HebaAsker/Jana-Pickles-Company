@@ -29,11 +29,7 @@
     @endphp
 
     <div class="row mt-4">
-        <div class="col-12">
-            <h2 class="text-center bg-danger text-white p-2">
-                {{ __('منتجات شارفت على الانتهاء') }}
-            </h2>
-        </div>
+
 
         @if($lowStockProducts->isEmpty())
             <div class="col-12">
@@ -42,6 +38,11 @@
                 </div>
             </div>
         @else
+        <div class="col-12">
+            <h2 class="text-center bg-danger text-white p-2">
+                {{ __('منتجات شارفت على الانتهاء') }}
+            </h2>
+        </div>
             @foreach($lowStockProducts as $product)
                 <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
                     <div class="card border-danger text-center h-100">

@@ -17,7 +17,7 @@ class ExpenseController extends Controller
 
         if ($request->has('month') && $request->has('year')) {
             $month = $request->month;
-            $year = $request->year;
+            $year = $request->year??2024;
             $query->whereYear('created_at', $year)->whereMonth('created_at', $month);
         }
 
@@ -40,7 +40,7 @@ class ExpenseController extends Controller
         ]);
 
         try {
-            Expense::create($request->only('category_id', 'price','note','employee_id'));
+            Expense::create($request->only('category_id', 'price','note'));
             return redirect()->route('admin.expenses.index')->with('success', __('keywords.expense.created'));
         } catch (\Exception $e) {
             return back()->withErrors(['error' => __('keywords.expense.error_creation')]);
@@ -67,7 +67,7 @@ class ExpenseController extends Controller
         ]);
 
         try {
-            $expense->update($request->only('category_id', 'price','note','employee_id'));
+            $expense->update($request->only('category_id', 'price','note'));
             return redirect()->route('admin.expenses.index')->with('success', __('keywords.expense.updated'));
         } catch (\Exception $e) {
             return back()->withErrors(['error' => __('keywords.expense.error_update')]);

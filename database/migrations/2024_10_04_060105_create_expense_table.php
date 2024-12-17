@@ -13,7 +13,6 @@ return new class extends Migration {
         Schema::create('expenses', function (Blueprint $table) {
             $table->id();
             $table->foreignId('category_id')->constrained("expense_categories")->onDelete('restrict');
-            $table->foreignId('employee_id')->nullable()->constrained("employees")->onDelete('restrict');
             $table->longText('note')->nullable();
             $table->decimal('price', 8, 2);
             $table->timestamps();

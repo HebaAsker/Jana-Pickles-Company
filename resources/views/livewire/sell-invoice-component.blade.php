@@ -109,8 +109,13 @@
 @script
     <script>
         $wire.on('notify', () => {
-
             alert(event.detail[0].message);
         });
     </script>
+    <script>
+        $wire.on('print', () => {
+            alert(event.detail[0].message);
+        });
+    </script>
+
 @endscript

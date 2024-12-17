@@ -104,8 +104,9 @@ class SellInvoiceComponent extends Component
         $this->addedProducts = array_values($this->addedProducts); // reindex array
     }
 
-    public function saveInvoice()
+    public function saveInvoice($is_print=false)
     {
+
         $this->validate([
             'customerName' => 'required|exists:clients,id',
         ]);
@@ -128,19 +129,22 @@ class SellInvoiceComponent extends Component
                 'quantity' => $product['quantity'],
                 'price' => $product['price'],
             ]);
-            $productModel = Product::where('id', $product['id'])->first();
+            // $productModel = Product::where('id', $product['id'])->first();
 
-            if ($productModel) {
-                $productModel->quantity -= $product['quantity'];
-                $productModel->save();
-            }
+            // if ($productModel) {
+            //     $productModel->quantity -= $product['quantity'];
+            //     $productModel->save();
+            // }
         }
 
+        if($is_print==false){
+            $this->dispatch('print', ['type' => 'success', 'message' =>($invoice->id)]);
+        }
 
         $this->reset(['addedProducts', 'customerName']);
         $this->dispatch('notify', ['type' => 'success', 'message' => __('keywords.invoice_saved')]);
 
-        return redirect()->to(route('admin.invoices.sell.index'));
+        //return redirect()->to(route('admin.invoices.sell.index'));
 
     }
 

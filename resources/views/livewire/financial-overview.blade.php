@@ -35,12 +35,7 @@
                 <div class="card border-info mb-3">
                     <div class="card-header bg-info text-white">{{ __('keywords.payment.balance') }}</div>
                     <div class="card-body">
-                        <h5 class="card-title">{{ number_format(abs($balance), 2) }}</h5>
-                        @if ($balance < 0)
-                            <p class="text-danger">
-                             تم سحب مقدار {{ number_format(abs($balance), 2) }} من الرصيد العام
-                            </p>
-                        @endif
+                        <h5 class="card-title">{{ number_format($balance, 2) }}</h5>
                     </div>
                 </div>
             </div>

@@ -33,9 +33,4 @@ class Employee extends Model
         return $this->hasMany(Vacation::class, 'employee_id', 'id');
     }
 
-    public function expencesCategory()
-    {
-        return $this->belongsTo(ExpenseCategory::class, 'category_id', 'id');
-    }
-
 }
