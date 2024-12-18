@@ -25,6 +25,7 @@ class SellInvoiceComponent extends Component
     public $products = [];
     public $editIndex = null;
     public $button_config = null;
+    public $invoiceId = null;
 
     public function mount()
     {
@@ -120,7 +121,7 @@ class SellInvoiceComponent extends Component
             'client_id' => $this->customerName,
             'total_amount' => $totalAmount,
         ]);
-
+        
         // Save the products
         foreach ($this->addedProducts as $product) {
             SaleInvoiceProduct::create([
@@ -137,11 +138,12 @@ class SellInvoiceComponent extends Component
             // }
         }
 
+        $this->reset(['addedProducts', 'customerName']);
+        $this->invoiceId = $invoice->id;
         if($is_print==false){
+        
             $this->dispatch('print', ['type' => 'success', 'message' =>($invoice->id)]);
         }
-
-        $this->reset(['addedProducts', 'customerName']);
         $this->dispatch('notify', ['type' => 'success', 'message' => __('keywords.invoice_saved')]);
 
         //return redirect()->to(route('admin.invoices.sell.index'));

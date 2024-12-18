@@ -20,7 +20,8 @@ class Product extends Model
 
     public function saleInvoiceProducts()
     {
-        return $this->hasMany(SaleInvoiceProduct::class);
+        return $this->belongsToMany(SaleInvoice::class, 'sale_invoice_products')
+        ->withPivot(['quantity', 'price']);
     }
     public function purchaseInvoiceProducts()
     {

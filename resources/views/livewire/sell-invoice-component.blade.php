@@ -3,17 +3,15 @@
     <div class="container">
         <div class="row">
             @if (session('error'))
-                @script
-                    <script>
-                        Swal.fire({
-                            icon: 'error',
-                            title: {{__('keywords.success') }},
-                            text: '{{ session('error') }}',
-                            timer: 2000,
-                            showConfirmButton: false
-                        });
-                    </script>
-                @endscript
+                <script>
+                    Swal.fire({
+                        icon: 'error',
+                        title: {{__('keywords.success') }},
+                        text: '{{ session('error') }}',
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
+                </script>
             @endif
             <div class="col-md-2">
                 <select class="form-control" wire:model.live="customerName">
@@ -103,19 +101,42 @@
     <div class="container mt-4">
         <button class="btn btn-success btn-block" wire:click="saveInvoice">{{__('keywords.save_invoice') }}</button>
     </div>
+    <input type="hidden" id="invoiceId" wire.model.live="invoiceId">
 
 </div>
 @livewireScripts
-@script
-    <script>
-        $wire.on('notify', () => {
-            alert(event.detail[0].message);
-        });
-    </script>
-    <script>
-        $wire.on('print', () => {
-            alert(event.detail[0].message);
-        });
-    </script>
+<script>
+        Livewire.on('print', (event) => {
+            // Get the invoiceId from the hidden input field
+            const invoiceId = event[0].message
+            let printUrl = `/print_invoice/${invoiceId}`;
+            // Create a hidden iframe dynamically
+            let iframe = document.createElement('iframe');
+            iframe.style.position = 'absolute';
+            iframe.style.width = '0';
+            iframe.style.height = '0';
+            iframe.style.border = 'none'; 
+            iframe.style.visibility = 'hidden';
 
-@endscript
+            // Set the iframe's source to the Laravel route
+            iframe.src = printUrl;
+
+            // Append the iframe to the body
+            document.body.appendChild(iframe);
+
+            // Wait for the iframe to load its content
+            iframe.onload = () => {
+                // Print the iframe content
+                iframe.contentWindow.focus(); // Ensure the iframe is focused
+                iframe.contentWindow.print();
+
+                // Clean up: remove the iframe after printing
+                setTimeout(() => {
+                    document.body.removeChild(iframe);
+                }, 1000);
+            };
+        });
+</script>
+
+
+

@@ -16,12 +16,12 @@ use App\Http\Controllers\{AbsenceController, BackupController, CategoryControlle
 */
 
 Route::post('/backup', [BackupController::class, 'createBackup'])->name('backup.create');
-
+Route::get('/print_invoice/{id}',[InvoiceController::class,'print_invoice']);
 // Start admin routes
 Route::name('admin.')
-    ->prefix(LaravelLocalization::setLocale() . '/')
-    ->middleware(['localeSessionRedirect', 'localizationRedirect', 'localeViewPath'])
-    ->group(function () {
+->prefix(LaravelLocalization::setLocale() . '/')
+->middleware(['localeSessionRedirect', 'localizationRedirect', 'localeViewPath'])
+->group(function () {
             Route::middleware('auth')->group(function(){
                 Route::middleware('role:admin')->group(function(){
                     Route::get('/', fn() => view('admin.index'))->name('index');

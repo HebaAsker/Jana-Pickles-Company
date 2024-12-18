@@ -10,14 +10,11 @@ class SaleInvoice extends Model
     use HasFactory;
     protected $fillable = ['client_id', 'total_amount'];
 
-
-
-
-
     public function products()
     {
-        return $this->hasMany(SaleInvoiceProduct::class);
-    }
+        return $this->belongsToMany(Product::class, 'sale_invoice_products')
+        ->withPivot(['quantity', 'price']);
+    }   
 
     public function client()
     {

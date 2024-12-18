@@ -39,4 +39,11 @@ class InvoiceController extends Controller
         $invoice = SaleInvoice::with('products')->findOrFail($id);
         return view('admin.sell-invoices.show', compact('invoice'));
     }
+    public function print_invoice($id) 
+    {
+        $invoice = SaleInvoice::where('id', $id)->with('products')->first();
+
+        return view('cashier.invoicements.print', compact('invoice'));
+        
+    }
 }
