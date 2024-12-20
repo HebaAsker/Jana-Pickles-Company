@@ -2,8 +2,9 @@
 
 use Livewire\Livewire;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\RevenueController;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
-use App\Http\Controllers\{AbsenceController, BackupController, CategoryController, ClientController, ClinicInformationController, EmployeeController, ExpenseCategoriesController, ExpenseController, FinancialController, InvoiceController, PaymentController, ProductCategoryController, ProductController,SalaryController, ReportController, VacationController};
+use App\Http\Controllers\{AbsenceController, BackupController, BorrowController, CategoryController, ClientController, ClinicInformationController, EmployeeController, ExpenseCategoriesController, ExpenseController, FinancialController, InvoiceController, PaymentController, ProductCategoryController, ProductController,SalaryController, ReportController, VacationController};
 
 /*
 |--------------------------------------------------------------------------
@@ -32,12 +33,14 @@ Route::name('admin.')
                         'payment' => PaymentController::class,
                         'expense_categories' => ExpenseCategoriesController::class,
                         'expenses' => ExpenseController::class,
+                        'revenues' => RevenueController::class,
                         'categories' => ProductCategoryController::class,
                         'products' => ProductController::class,
                         'employees' => EmployeeController::class,
                         'salaries' => SalaryController::class,
                         'absences' => AbsenceController::class,
                         'vacations' => VacationController::class,
+                        'borrows' => BorrowController::class,
                     ]);
 
                     Route::get('payment/{payment_id}', [PaymentController::class, 'print'])->name('payment.print');

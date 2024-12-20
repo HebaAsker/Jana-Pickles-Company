@@ -14,10 +14,6 @@ class ExpenseCategory extends Model
     protected $table = 'expense_categories';
     protected $guarded = ['id'];
 
-    public function expenseServices()
-    {
-        return $this->hasMany(ExpenseService::class, 'category_id', 'id');
-    }
 
     public function expenses()
     {

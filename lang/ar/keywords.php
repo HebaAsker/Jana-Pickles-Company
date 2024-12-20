@@ -108,13 +108,13 @@ return [
 
     // Expense Category Page
     'expenses_category' => [
-        'all' => 'جدول فئات المصروفات',
-        'index' => 'فئات المصروفات',
+        'all' => 'جدول فئات الخزية',
+        'index' => 'فئات الخزية',
         'category_details' => 'تفاصيل الفئة',
         'name' => 'اسم الفئة',
         'actions' => 'الإجراءات',
-        'no_expenses_categories_found' => 'لا توجد فئات مصروفات',
-        'add_new_expense_category' => 'إضافة فئة مصروفات جديدة',
+        'no_expenses_categories_found' => 'لا توجد فئات خزية',
+        'add_new_expense_category' => 'إضافة فئة خزية جديدة',
         'show_category' => 'عرض الفئة',
         'create' => 'إنشاء فئة جديدة',
         'created' => 'تم إنشاء الفئة بنجاح',
@@ -153,6 +153,39 @@ return [
         'deleted' => 'تم حذف المصروف بنجاح',
         'error_creation' => 'حدث خطأ أثناء إنشاء المصروف.',
         'error_update' => 'حدث خطأ أثناء تحديث المصروف.',
+        'note' => ' ملاحظه'
+    ],
+
+
+    // Revenue Page
+    'revenue' => [
+        'all' => 'جدول الواردات',
+        'index' => ' الواردات',
+        'revenue_details' => 'تفاصيل الوارد',
+        'add_new_revenue' => 'فاتورة واردات جديدة',
+        'bills_date' => 'تاريخ الفاتورة',
+        'bill_name' => 'اسم الفاتورة',
+        'bill_id' => 'رقم الفاتورة',
+        'service_name' => 'اسم الخدمة',
+        'category' => 'الفئة',
+        'select_category' => 'اختر الفئة',
+        'employee_name' => 'اسم الموظف',
+        'select_service' => 'اختر الخدمة',
+        'select_bill_name' => 'اختر اسم الفاتورة',
+        'select_month' => 'اختر الشهر',
+        'select_year' => 'اختر السنة',
+        'price' => 'التكلفة',
+        'all_revenues_price' => 'اجمالي الواردات',
+        'actions' => 'الإجراءات',
+        'no_revenues_found' => 'لا توجد واردات',
+        'create' => 'إنشاء وارد جديد',
+        'created' => 'تم إنشاء الوارد بنجاح',
+        'show' => 'عرض الوارد',
+        'update' => 'تحديث الوارد',
+        'updated' => 'تم تحديث الوارد بنجاح',
+        'deleted' => 'تم حذف الوارد بنجاح',
+        'error_creation' => 'حدث خطأ أثناء إنشاء الوارد.',
+        'error_update' => 'حدث خطأ أثناء تحديث الوارد.',
         'note' => ' ملاحظه'
     ],
 
@@ -321,6 +354,31 @@ return [
         'back_to_absences' => 'العودة إلى قائمة الغيابات',
         'created' => 'تم تغييب الموظف',
         'updated' => 'تم تحديث الغياب',
+        'deleted' => 'تم الحذف'
+    ],
+
+    // Borrow
+    'borrow' => [
+        'all' => 'جدول استلاف الموظفين',
+        'index' => 'استلاف الموظفين',
+        'add_new_borrow' => 'إضافة استلاف جديد',
+        'employee' => 'الموظف',
+        'select_employee' => 'اختر الموظف',
+        'date' => 'التاريخ',
+        'total_borrow_days_this_month' => ' تكلفة السلفة للشهر الحالي',
+        'total_borrow_days_this_year' => ' تكلفة السلفة لعام الحالي',
+        'actions' => 'الإجراءات',
+        'no_borrows_found' => 'لا توجد استلافات مسجلة',
+        'edit' => 'تعديل',
+        'delete' => 'حذف',
+        'show' => 'عرض',
+        'borrow_details' => 'تفاصيل الاستلاف',
+        'borrow_dates_this_month' => 'تواريخ استلاف الشهر الحالي',
+        'borrow_dates_this_year' => 'تواريخ استلاف العام الحالي',
+        'address' => 'عنوان الموظف',
+        'back_to_borrows' => 'العودة إلى قائمة الاستلافات',
+        'created' => 'تم تغييب الموظف',
+        'updated' => 'تم تحديث الاستلاف',
         'deleted' => 'تم الحذف'
     ],
 
