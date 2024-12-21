@@ -39,7 +39,7 @@ class RevenueController extends Controller
 
             $newAmount = $borrow->amount - $request->price;
 
-            if ($newAmount >= 0) {  
+            if ($newAmount >= 0) {
 
                 $borrow->delete();
             } else {
