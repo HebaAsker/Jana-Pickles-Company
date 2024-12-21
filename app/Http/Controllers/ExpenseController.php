@@ -13,17 +13,7 @@ class ExpenseController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Expense::query();
-
-        if ($request->has('month') && $request->has('year')) {
-            $month = $request->month;
-            $year = $request->year??2024;
-            $query->whereYear('created_at', $year)->whereMonth('created_at', $month);
-        }
-
-        $expenses = $query->paginate(10);
-        $total_prices = Expense::sum('price');
-        return view('admin.expenses.index', get_defined_vars());
+        return view('admin.expenses.index');
     }
 
     public function create()

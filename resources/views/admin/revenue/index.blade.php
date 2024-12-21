@@ -9,7 +9,7 @@
 
 @livewireStyles()
 
-@livewire('FilterationComponent')
+@livewire('FilterationRevComponent')
 
 @livewireScripts()
 

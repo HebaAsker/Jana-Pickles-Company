@@ -22,7 +22,7 @@
                             <div class="col-md-12">
                             <div class="form-group mb-4">
                                 <label>{{ __('keywords.salary.employee') }}</label>
-                                <select name="employee_id" class="form-control" required>
+                                <select name="employee_id" class="form-control">
                                     <option value="">{{ __('keywords.salary.select_employee') }}</option>
                                     @foreach ($employees as $employee)
                                         <option value="{{ $employee->id }}">{{ $employee->name }}</option>

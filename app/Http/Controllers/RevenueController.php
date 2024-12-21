@@ -12,16 +12,6 @@ class RevenueController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Revenue::query();
-
-        if ($request->has('month') && $request->has('year')) {
-            $month = $request->month;
-            $year = $request->year??2024;
-            $query->whereYear('created_at', $year)->whereMonth('created_at', $month);
-        }
-
-        $revenues = $query->paginate(10);
-        $total_prices = Revenue::sum('price');
         return view('admin.revenue.index', get_defined_vars());
     }
 
@@ -35,7 +25,6 @@ class RevenueController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'employee_id' => 'required|exists:employees,id',
             'category_id' => 'required|exists:expense_categories,id',
             'price' => 'required|numeric',
             'note' => 'nullable| string'
@@ -50,7 +39,7 @@ class RevenueController extends Controller
 
             $newAmount = $borrow->amount - $request->price;
 
-            if ($newAmount >= 0) {
+            if ($newAmount >= 0) {  
 
                 $borrow->delete();
             } else {
