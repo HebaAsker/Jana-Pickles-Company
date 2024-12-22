@@ -40,7 +40,7 @@
             $('#ClientsTable').DataTable({
                 ajax: '/api/clients',
                 language: isArabic ? {
-                    url: '//cdn.datatables.net/plug-ins/1.10.25/i18n/Arabic.json'
+                    url: "{{asset('assets/admin/js/Arabic.json')}}"
                 } : {},
                 initComplete: function() {
                     if (isArabic) {
