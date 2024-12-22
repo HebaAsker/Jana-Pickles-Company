@@ -11,10 +11,12 @@ class UpdateRevenueComponent extends Component
     public $revenue;
     public $expense_categories;
     public $selectedCategory;
+    public $categories;
 
     public function mount($revenue)
     {
         $this->revenue = $revenue;
+        $this->categories = ExpenseCategory::all();
         $this->selectedCategory = $revenue->category->id;
         $this->expense_categories = ExpenseCategory::all();
     }

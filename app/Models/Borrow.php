@@ -10,7 +10,7 @@ class Borrow extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['employee_id', 'amount'];
+    protected $fillable = ['employee_id', 'amount','type'];
 
     public function employee()
     {

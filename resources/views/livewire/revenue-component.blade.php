@@ -7,7 +7,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group mb-4">
-                                    <label>{{ __('keywords.revenues_category.name') }}</label>
+                                    <label>{{ __('keywords.category.name') }}</label>
                                     <select name="category_id" wire:model.live="selectedCategory" class="form-control" required>
                                         <option value="">{{ __('keywords.revenue.select_category') }}</option>
                                         @foreach ($categories as $category)

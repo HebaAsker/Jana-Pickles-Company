@@ -33,21 +33,6 @@ class RevenueController extends Controller
         $revenueData = $request->all();
         Revenue::create($revenueData);
 
-        $borrow = Borrow::where('employee_id', $request->employee_id)->first();
-
-        if ($borrow) {
-
-            $newAmount = $borrow->amount - $request->price;
-
-            if ($newAmount >= 0) {
-
-                $borrow->delete();
-            } else {
-          
-                $borrow->update(['amount' => $newAmount]);
-            }
-        }
-
         return redirect()->route('admin.revenues.index')->with('success', __('keywords.revenue.created'));
     }
 

@@ -13,7 +13,7 @@
                             <select name="category_id" id="Category" class="form-control"
                                 wire:model.live='selectedCategory'>
 
-                                @foreach ($revenue_categories as $category)
+                                @foreach ($categories as $category)
                                     <option value="{{ $category->id }}"
                                         {{ $category->id == $revenue->category->id ? 'selected' : '' }}>
                                         {{ e($category->name) }}
@@ -35,20 +35,6 @@
                             @enderror
                         </div>
                     </div>
-                    <div class="col-md-12">
-                        <div class="form-group mb-4">
-                            <label>{{ __('keywords.salary.employee') }}</label>
-                            <select name="employee_id" class="form-control" required>
-                                <option value="">{{ __('keywords.salary.select_employee') }}</option>
-                                @foreach ($employees as $employee)
-                                    <option value="{{ $employee->id }}">{{ $employee->name }}</option>
-                                @endforeach
-                            </select>
-                            @error('employee_id')
-                                <small class="text-danger">{{ $message }}</small>
-                            @enderror
-                        </div>
-                        </div>
                     <div class="col-md-12">
                         <div class="form-group mb-4">
                             <label>{{ __('keywords.revenue.note') }}</label>

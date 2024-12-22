@@ -6,6 +6,7 @@ use App\Models\ClinicInformation;
 use App\Models\Expense;
 use App\Models\Payment;
 use App\Models\PurchaseInvoice;
+use App\Models\Revenue;
 use App\Models\Salary;
 use App\Models\SaleInvoice;
 use Carbon\Carbon;
@@ -45,7 +46,7 @@ class FinancialOverview extends Component
     public function loadFinancialData($date)
     {
         // Fetching the payments (revenues)
-        $this->revenues = Payment::whereDate('created_at', $date)->get();
+        $this->revenues = Revenue::whereDate('created_at', $date)->get();
 
         // Fetching the expenses
         $this->expenses = Expense::whereDate('created_at', $date)->get();
@@ -67,8 +68,8 @@ class FinancialOverview extends Component
     public function render()
     {
         // Get the total revenues and expenses across all time
-        $totalRevenues = Payment::sum('price') + SaleInvoice::sum('total_amount');
-        $totalExpenses = Expense::sum('price') + PurchaseInvoice::sum('total_amount') + Salary::sum('amount');
+        $totalRevenues = Revenue::sum('price') + SaleInvoice::sum('total_amount');
+        $totalExpenses = Expense::sum('price') +  Salary::sum('amount');
 
         // Calculate the cumulative balance with the starting balance
         $this->all_balance = $totalRevenues + $this->start_balance - $totalExpenses;

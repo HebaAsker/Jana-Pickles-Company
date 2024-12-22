@@ -23,28 +23,20 @@ class AllSalesInvoicesComponent extends Component
     public function removeInvoice($id)
     {
         $invoice = SaleInvoice::with('products')->find($id);
-        if ($invoice) {
-            foreach ($invoice->products as $invoice_product) {
-                $originalProduct = $invoice_product->product;
-
-                if ($originalProduct) {
-                    $originalProduct->quantity += $invoice_product->quantity;
-                    $originalProduct->save();
-                }
-            }
-
-            foreach ($invoice->products as $product) {
-                $invoiceProduct = SaleInvoiceProduct::where('sale_invoice_id', $invoice->id)
-                    ->where('id', $product->id)
-                    ->first();
-                if ($invoiceProduct) {
-                    $invoiceProduct->delete();
-                }
-            }
-
-            $invoice->delete();
-            $this->loadInvoices(); // Reload invoices after deletion
+    
+        if (!$invoice) {
+            return; 
         }
+    
+        $invoice->products->each(function ($invoiceProduct) {
+            $invoiceProduct->increment('quantity', $invoiceProduct->pivot->quantity);
+        });
+    
+        // Delete associated products from the pivot table
+        $invoice->products()->detach();
+    
+        // Delete the invoice itself
+        $invoice->delete();
     }
 
     public function toggleProducts($invoiceId)

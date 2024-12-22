@@ -89,11 +89,17 @@
                             <span class="ml-1 item-text">{{ __('keywords.borrow.all') }}</span>
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link pl-3" href="{{ route('admin.return_show') }}">
+                            <span class="ml-1 item-text">{{ __('keywords.borrow.return_borrow') }}</span>
+                        </a>
+                    </li>
                     <li class="nav-item" style="border-bottom: 0.5px solid #ddd;">
                         <a class="nav-link pl-3" href="{{ route('admin.borrows.create') }}">
                             <span class="ml-1 item-text">{{ __('keywords.borrow.add_new_borrow') }}</span>
                         </a>
                     </li>
+                   
                     <li class="nav-item">
                         <a class="nav-link pl-3" href="{{ route('admin.vacations.index') }}">
                             <span class="ml-1 item-text">{{ __('keywords.vacation.all') }}</span>

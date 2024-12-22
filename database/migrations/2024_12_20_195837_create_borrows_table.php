@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('borrows', function (Blueprint $table) {
             $table->id();
             $table->foreignId('employee_id')->constrained('employees')->onDelete('cascade');
+            $table->boolean('type')->default(1);
             $table->integer('amount');
             $table->timestamps();
         });

@@ -108,13 +108,13 @@ return [
 
     // Expense Category Page
     'expenses_category' => [
-        'all' => 'جدول فئات الخزية',
-        'index' => 'فئات الخزية',
+        'all' => 'جدول فئات الخزينة',
+        'index' => 'فئات الخزينة',
         'category_details' => 'تفاصيل الفئة',
         'name' => 'اسم الفئة',
         'actions' => 'الإجراءات',
-        'no_expenses_categories_found' => 'لا توجد فئات خزية',
-        'add_new_expense_category' => 'إضافة فئة خزية جديدة',
+        'no_expenses_categories_found' => 'لا توجد فئات الخزينة',
+        'add_new_expense_category' => 'إضافة فئة الخزينة جديدة',
         'show_category' => 'عرض الفئة',
         'create' => 'إنشاء فئة جديدة',
         'created' => 'تم إنشاء الفئة بنجاح',
@@ -207,7 +207,7 @@ return [
 
     // Success message for Clinic Information
     'clinic' => [
-        'updated' => 'تم تحديث بيانات العيادة بنجاح.',
+        'updated' => 'تم تحديث بيانات المؤسسة بنجاح.',
     ],
 
     // Employee
@@ -369,6 +369,7 @@ return [
         'total_borrow_days_this_year' => ' تكلفة السلفة لعام الحالي',
         'actions' => 'الإجراءات',
         'no_borrows_found' => 'لا توجد استلافات مسجلة',
+        'return_borrow' => 'رد سلف للموظفين',
         'edit' => 'تعديل',
         'delete' => 'حذف',
         'show' => 'عرض',
@@ -377,7 +378,7 @@ return [
         'borrow_dates_this_year' => 'تواريخ استلاف العام الحالي',
         'address' => 'عنوان الموظف',
         'back_to_borrows' => 'العودة إلى قائمة الاستلافات',
-        'created' => 'تم تغييب الموظف',
+        'created' => 'تم اضافة الاستلاف',
         'updated' => 'تم تحديث الاستلاف',
         'deleted' => 'تم الحذف'
     ],

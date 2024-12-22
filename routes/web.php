@@ -1,10 +1,9 @@
 <?php
 
-use Livewire\Livewire;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\RevenueController;
+use Livewire\Livewire;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
-use App\Http\Controllers\{AbsenceController, BackupController, BorrowController, CategoryController, ClientController, ClinicInformationController, EmployeeController, ExpenseCategoriesController, ExpenseController, FinancialController, InvoiceController, PaymentController, ProductCategoryController, ProductController,SalaryController, ReportController, VacationController};
+use App\Http\Controllers\{AbsenceController, BackupController, BorrowController, CategoryController, ClientController, ClinicInformationController, EmployeeController, ExpenseCategoriesController, ExpenseController, FinancialController, InvoiceController, PaymentController, ProductCategoryController, ProductController,SalaryController, ReportController, VacationController,RevenueController};
 
 /*
 |--------------------------------------------------------------------------
@@ -42,6 +41,8 @@ Route::name('admin.')
                         'vacations' => VacationController::class,
                         'borrows' => BorrowController::class,
                     ]);
+                    Route::get('borrow/return_borrow',[BorrowController::class,'return_borrow_show'])->name('return_show');
+                    Route::post('borrow/return_borrow_forEMP',[BorrowController::class,'return_borrow'])->name('return_store');
 
                     Route::get('payment/{payment_id}', [PaymentController::class, 'print'])->name('payment.print');
 
@@ -62,11 +63,9 @@ Route::name('admin.')
                     Route::put('/client/{client}/edit/profile/{client_profile}', [ClientController::class, 'update_profile'])->name('profile.update');
 
                 });
-
                 Route::get('sell-product', [InvoiceController::class, 'sellpage'])->name('sell-invoice');
                 Route::get('/sell-invoices', [InvoiceController::class, 'showSellInvoices'])->name('invoices.sell.index');
                 Route::get('/sell-invoices/{id}', [InvoiceController::class, 'showSellInvoiceProducts'])->name('invoices.sell.show');
-
             });
             // Livewire Update Route
             Livewire::setUpdateRoute(function ($handle) {

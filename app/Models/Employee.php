@@ -32,5 +32,9 @@ class Employee extends Model
     {
         return $this->hasMany(Vacation::class, 'employee_id', 'id');
     }
+    public function borrows()
+    {
+        return $this->hasMany(Borrow::class, 'employee_id', 'id');
+    }
 
 }

@@ -1,105 +1,146 @@
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>فاتورة مبيعات</title>
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Set up A4 paper dimensions for printing */
+
+        /* General Styles for A4 Printing */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+        }
+        .container {
+            width: 100%;
+            margin: 0;
+        }
+        .invoice-header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 15px;
+        }
+        .invoice-table th,
+        .invoice-table td {
+            text-align: center;
+            vertical-align: middle;
+        }
+        .signature-section p {
+            border-top: 1px solid #000;
+            margin-top: 30px;
+            padding-top: 5px;
+        }
+        .company-logo {
+            max-width: 120px;
+            margin-bottom: 10px;
+        }
+    </style>
 </head>
-<body class="bg-light text-dark">
+<body>
     <div class="container my-4">
-        <div class="bg-white p-4 rounded shadow-sm">
-            <!-- Store Title -->
-            <div class="row mb-3">
-                <div class="col-12 text-center">
-                    <h2 class="mb-2">شركة جنا للزيتون والمواد الغذائية</h2>
+        <!-- Header Section -->
+        <div class="invoice-header">
+            <div class="row align-items-center">
+                <!-- Right Section -->
+                <div class="col-4 text-right">
+                    <h4 class="font-weight-bold">شركة جنا للزيتون والمواد الغذائية</h4>
+                    <p style="margin-bottom:20%;">المحلة الكبرى - كفر فيلة</p>
+                    <p style="font-size:24px "><b>مطلوب من السيد</b>: {{ $invoice->client->name }}</p>
                 </div>
-            </div>
-
-            <!-- Store Image and Details -->
-            <div class="row mb-4">
+                <!-- Center Section -->
                 <div class="col-4 text-center">
-                    <img class="col-8 mb-1" src="{{ asset('assets/logo.jpeg') }}" alt="لوجو الشركة">
+                    <h4 class="font-weight-bold">فاتورة مبيعات</h4>
+                    <p><b>فاتورة رقم</b>: {{ $invoice->id }}</p>
                 </div>
-                <div class="col-8">
-                    <p class="mb-1"><b>المحلة الكبرى - كفر فيلة</b></p>
-                    <p class="mb-1">السجل التجاري : 123456789</p>
-                    <p class="mb-1">بطاقة ضريبية : 716/118/076</p>
-                    <p class="mb-1">رقم التسجيل الضريبي : 716/118/076</p>
-                    <p class="mb-1">رقم الهاتف : 0123456789</p>
-                </div>
-            </div>
-
-            <!-- Invoice Title and Info -->
-            <div class="row mb-3">
-                <div class="col-12 text-center">
-                    <h4 class="mb-2">فاتورة مبيعات</h4>
-                    <p class="mb-1"><b>فاتورة رقم</b> : {{ $invoice->id }}</p>
+                <!-- Left Section -->
+                <div class="col-4 text-left">
+                    <img src="{{ asset('assets/logo.jpeg') }}" alt="لوجو الشركة" class="company-logo img-fluid rounded">
+                    <p>السجل التجاري: 123456789</p>
+                    <p>بطاقة ضريبية: 716/118/076</p>
+                    <p>رقم التسجيل الضريبي: 716/118/076</p>
+                    <p>رقم الهاتف: 0123456789</p>
+                    <p><b>التاريخ</b>: {{ $invoice->created_at->format('d / m / Y') }}</p>
                 </div>
             </div>
+        </div>
 
-            <!-- Invoice Info -->
-            <div class="row mb-3">
-                <div class="col-md-6 text-md-right">
-                    <p><b>مطلوب من السيد</b> : {{ $invoice->client->name }}</p>
-                </div>
-                <div class="col-md-6 text-md-left">
-                    <p><b>التاريخ</b> : {{ $invoice->created_at->format('d / m / Y') }}</p>
-                </div>
+        <!-- Table Section -->
+        <div class="table-responsive">
+            <table class="table table-bordered invoice-table">
+                <thead class="thead-light">
+                    <tr>
+                        <th rowspan="2">مسلسل</th>
+                        <th rowspan="2">الفئة</th>
+                        <th rowspan="2">الصنف</th>
+                        <th rowspan="2">الكمية</th>
+                        <th colspan="2">السعر للقطعة</th>
+                        <th colspan="2">الإجمالي</th>
+                    </tr>
+                    <tr>
+                        <th>جنيه</th>
+                        <th>قرش</th>
+                        <th>جنيه</th>
+                        <th>قرش</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @php
+                        $total_ginaih = 0;
+                        $total_geresh = 0;
+                        $total_ginaih_total = 0;
+                        $total_geresh_total = 0;
+                    @endphp
+            
+                    @foreach ($invoice->products as $index => $product)
+                    <tr>
+                        <td>{{ $index + 1 }}</td>
+                        <td>{{ $product->category->name }}</td>
+                        <td>{{ $product->name }}</td>
+                        <td>{{ $product->pivot->quantity }}</td>
+                        <td>{{ floor($product->pivot->price) }}</td>
+                        <td>{{ number_format(($product->pivot->price - floor($product->pivot->price)) * 100, 0) }}</td>
+                        <td>{{ floor($product->pivot->quantity * $product->pivot->price) }}</td>
+                        <td>{{ number_format(($product->pivot->quantity * $product->pivot->price - floor($product->pivot->quantity * $product->pivot->price)) * 100, 0) }}</td>
+                    </tr>
+            
+                    @php
+                        $total_ginaih += floor($product->pivot->quantity * $product->pivot->price);
+                        $total_geresh += number_format(($product->pivot->quantity * $product->pivot->price - floor($product->pivot->quantity * $product->pivot->price)) * 100, 0);
+                        $total_ginaih_total += floor($product->pivot->price) * $product->pivot->quantity;
+                        $total_geresh_total += number_format(($product->pivot->price - floor($product->pivot->price)) * 100, 0) * $product->pivot->quantity;
+                    @endphp
+                    @endforeach
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="6" class="text-center">الإجمالي</td>
+                        <td>{{ floor($total_ginaih_total) }}</td>
+                        <td>{{ number_format($total_geresh_total, 0) }}</td>
+
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <!-- Footer Section -->
+        <div class="row signature-section mt-5">
+            <div class="col-4 text-center">
+                <p>الحسابات</p>
             </div>
-
-            <!-- Table -->
-            <div class="table-responsive">
-                <table class="table table-bordered text-center">
-                    <thead class="thead">
-                        <tr>
-                            <th class="align-middle" rowspan="2">مسلسل</th>
-                            <th class="align-middle" rowspan="2">الفئة</th>
-                            <th class="align-middle" rowspan="2">الصنف</th>
-                            <th class="align-middle" rowspan="2">الكمية</th>
-                            <th class="align-middle" colspan="2">السعر للقطعة</th>
-                            <th class="align-middle" colspan="2">الإجمالي</th>
-                        </tr>
-                        <tr>
-                            <th>جنيه</th>
-                            <th>قرش</th>
-                            <th>جنيه</th>
-                            <th>قرش</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($invoice->products as $index => $product)
-                        <tr>
-                            <td>{{ $index + 1 }}</td>
-                            <td>{{ $product->category->name ?? 'N/A' }}</td>
-                            <td>{{ $product->name }}</td>
-                            <td>{{ $product->pivot->quantity }}</td>
-                            <td>{{ floor($product->pivot->price) }}</td>
-                            <td>{{ number_format(($product->pivot->price - floor($product->pivot->price)) * 100, 0) }}</td>
-                            <td>{{ floor($product->pivot->quantity * $product->pivot->price) }}</td>
-                            <td>{{ number_format(($product->pivot->quantity * $product->pivot->price - floor($product->pivot->quantity * $product->pivot->price)) * 100, 0) }}</td>
-                        </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+            <div class="col-4 text-center">
+                <p>المراجعة</p>
             </div>
-
-            <!-- Footer -->
-            <div class="row mt-4">
-                <div class="col-md-4 text-center">
-                    <p class="border-top pt-2">الحسابات</p>
-                </div>
-                <div class="col-md-4 text-center">
-                    <p class="border-top pt-2">المراجعة</p>
-                </div>
-                <div class="col-md-4 text-center">
-                    <p class="border-top pt-2">المستلم</p>
-                </div>
+            <div class="col-4 text-center">
+                <p>المستلم</p>
             </div>
         </div>
     </div>
 
-    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
