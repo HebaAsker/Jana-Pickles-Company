@@ -60,7 +60,6 @@ class AllSalesInvoicesComponent extends Component
     {
         // Use pagination with the SaleInvoice model
         $invoices = SaleInvoice::with('products')->paginate(10);
-
         return view('livewire.all-sales-invoices-component', [
             'invoices' => $invoices // Pass paginated invoices to the view
         ]);

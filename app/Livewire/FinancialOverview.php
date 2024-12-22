@@ -14,11 +14,10 @@ use Livewire\Component;
 class FinancialOverview extends Component
 {
     public $selectedDate;
-    public $revenues = [];
-    public $expenses = [];
-    public $purchaseInvoices = [];
-    public $sellInvoices = [];
-    public $salaries = [];
+    public $revenues;
+    public $expenses;
+    public $sellInvoices;
+    public $salaries;
     public $totalRevenue = 0;
     public $totalExpenses = 0;
     public $balance = 0;
@@ -51,8 +50,7 @@ class FinancialOverview extends Component
         // Fetching the expenses
         $this->expenses = Expense::whereDate('created_at', $date)->get();
 
-        // Fetching the purchase invoices
-        $this->purchaseInvoices = PurchaseInvoice::whereDate('created_at', $date)->get();
+
 
         // Fetching the sell invoices
         $this->sellInvoices = SaleInvoice::whereDate('created_at', $date)->get();

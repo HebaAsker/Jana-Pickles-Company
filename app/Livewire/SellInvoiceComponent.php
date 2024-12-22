@@ -36,20 +36,23 @@ class SellInvoiceComponent extends Component
     }
     public function updatedCategory()
     {
-        $this->products = [];
         $this->products = Product::where('category_id',$this->category)->get();
-
     }
 
     public function updatedProduct($value)
     {
-        $product = Product::find($value);
-        $this->actule_quantity = $product->quantity;
-
-        foreach ($this->addedProducts as $x) {
-            if ($x['name'] == $product->name) {
-                $this->actule_quantity -= $x['quantity'];
+        if ($value != 0) {
+            $product = Product::findOrFail($value);
+            $this->actule_quantity = $product->quantity;
+            foreach ($this->addedProducts as $x) {
+                if ($x['name'] == $product->name) {
+                    $this->actule_quantity -= $x['quantity'];
+                }
             }
+        }
+        else
+        {
+            $this->actule_quantity = 0;
         }
     }
 
@@ -57,12 +60,6 @@ class SellInvoiceComponent extends Component
     {
         if ($this->product) {
             $product = Product::find($this->product);
-
-            if ($this->quantity > $this->actule_quantity || $this->quantity == '0') {
-                session()->flash('error', __('keywords.quantity_not_available'));
-                return;
-            }
-
             if ($this->editIndex !== null) {
                 // Edit existing product
                 $this->addedProducts[$this->editIndex] = [
@@ -73,7 +70,8 @@ class SellInvoiceComponent extends Component
                     'total' => $this->price * $this->quantity,
                 ];
                 $this->editIndex = null; // reset index after edit
-            } else {
+                $this->button_config = __('keywords.add_product');
+                } else {
                 // Add new product
                 $this->addedProducts[] = [
                     'id' => $this->product,

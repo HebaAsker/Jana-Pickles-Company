@@ -15,7 +15,7 @@
             @endif
             <div class="col-md-2">
                 <select class="form-control" wire:model.live="customerName">
-                    <option value="">{{__('keywords.select_consumer') }}</option>
+                    <option value="0">{{__('keywords.select_consumer') }}</option>
                     @foreach ($customerNames as $customerName)
                         <option value="{{ $customerName->id }}">{{ $customerName->name }}</option>
                     @endforeach
@@ -26,7 +26,7 @@
             </div>
             <div class="col-md-2">
                 <select class="form-control" wire:model.live="category">
-                    <option value="">{{__('keywords.select_category') }}</option>
+                    <option value="0">{{__('keywords.select_category') }}</option>
                     @foreach ($categories as $category)
                         <option value="{{ $category->id }}">{{ $category->name }}</option>
                     @endforeach
@@ -34,7 +34,7 @@
             </div>
             <div class="col-md-2">
                 <select class="form-control" wire:model.live="product">
-                    <option value="">{{__('keywords.select_product') }}</option>
+                    <option value="0">{{__('keywords.select_product') }}</option>
                     @foreach ($products as $product)
                         <option value="{{ $product->id }}">{{ $product->name }}</option>
                     @endforeach

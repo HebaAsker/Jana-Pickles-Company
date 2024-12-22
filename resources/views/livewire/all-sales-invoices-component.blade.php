@@ -46,10 +46,10 @@
                                 <tbody>
                                     @foreach ($invoice->products as $invoice_product)
                                         <tr>
-                                            <td>{{ $invoice_product->product->name }}</td>
-                                            <td>{{ $invoice_product->quantity }}</td>
-                                            <td>{{ number_format($invoice_product->price, 2) }}</td>
-                                            <td>{{ number_format($invoice_product->price * $invoice_product->quantity, 2) }}</td>
+                                            <td>{{ $invoice_product->name }}</td>
+                                            <td>{{ $invoice_product->pivot->quantity }}</td>
+                                            <td>{{ number_format($invoice_product->pivot->price, 2) }}</td>
+                                            <td>{{ number_format($invoice_product->pivot->price * $invoice_product->pivot->quantity, 2) }}</td>
                                         </tr>
                                     @endforeach
                                 </tbody>
