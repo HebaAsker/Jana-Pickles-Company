@@ -45,7 +45,7 @@
                                 <td class="text-center">{{ $revenue->id }}</td>
                                 <td class="text-center">{{ $revenue->category->name }}</td>
                                 <td class="text-center">{{ number_format($revenue->price, 2) }}</td>
-                                <td class="text-center">{{ $revenue->created_at->format('Y-m-d') }}</td>
+                                <td class="text-center">{{ $revenue->created_at->locale('ar')->translatedFormat('j F Y') }}</td>
                                 <td class="text-center">{{ $revenue->note }}</td>
                                 <td class="text-center">
                                     <div class="d-flex justify-content-center">

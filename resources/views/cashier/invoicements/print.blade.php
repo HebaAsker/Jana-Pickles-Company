@@ -19,7 +19,7 @@
             <!-- Store Image and Details -->
             <div class="row mb-4">
                 <div class="col-md-4 text-center">
-                    <img src="{{ asset('logo.jpeg') }}" alt="لوجو الشركة" class="img-fluid rounded">
+                    <img src="{{ asset('assets/logo.jpeg') }}" alt="لوجو الشركة" class="img-fluid rounded">
                 </div>
                 <div class="col-md-8">
                     <p class="mb-1"><b>المحلة الكبرى - كفر فيلة</b></p>

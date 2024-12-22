@@ -20,7 +20,7 @@
                         </div>
                         <div class="mb-4">
                             <strong>{{ __('keywords.salary.week') }}:</strong>
-                            <span>{{ $salary->week->now()->locale('ar')->translatedFormat('j F Y') }} - {{ now()->addWeek()->locale('ar')->translatedFormat('j F Y') }}</span>
+                            <span>{{ $salary->week->locale('ar')->translatedFormat('j F Y') }} - {{ $salary->week->addWeek()->locale('ar')->translatedFormat('j F Y') }}</span>
                         </div>
                         <a href="{{ secure_url(route('admin.salaries.index')) }}" class="btn btn-secondary">Back to Salaries</a>
                     </div>

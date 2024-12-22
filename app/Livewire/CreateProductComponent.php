@@ -66,6 +66,8 @@ class CreateProductComponent extends Component
         $product->quantity += $this->add_quantity;
         $product->save();
 
+        return redirect()->to(route('admin.products.index'));
+
         session()->flash('success', __('keywords.product.added_quantity'));
     }
 

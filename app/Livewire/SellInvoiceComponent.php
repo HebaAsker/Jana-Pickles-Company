@@ -121,7 +121,7 @@ class SellInvoiceComponent extends Component
             'client_id' => $this->customerName,
             'total_amount' => $totalAmount,
         ]);
-        
+
         // Save the products
         foreach ($this->addedProducts as $product) {
             SaleInvoiceProduct::create([
@@ -130,18 +130,18 @@ class SellInvoiceComponent extends Component
                 'quantity' => $product['quantity'],
                 'price' => $product['price'],
             ]);
-            // $productModel = Product::where('id', $product['id'])->first();
+            $productModel = Product::where('id', $product['id'])->first();
 
-            // if ($productModel) {
-            //     $productModel->quantity -= $product['quantity'];
-            //     $productModel->save();
-            // }
+            if ($productModel) {
+                $productModel->quantity -= $product['quantity'];
+                $productModel->save();
+            }
         }
 
         $this->reset(['addedProducts', 'customerName']);
         $this->invoiceId = $invoice->id;
         if($is_print==false){
-        
+
             $this->dispatch('print', ['type' => 'success', 'message' =>($invoice->id)]);
         }
         $this->dispatch('notify', ['type' => 'success', 'message' => __('keywords.invoice_saved')]);

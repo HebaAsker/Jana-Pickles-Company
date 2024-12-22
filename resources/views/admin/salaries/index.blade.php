@@ -38,7 +38,7 @@
                                             <td class="text-center">{{ $salary->id }}</td>
                                             <td class="text-center">{{ $salary->employee->name }}</td>
                                             <td class="text-center">{{ $salary->amount }}</td>
-                                            <td class="text-center">{{ $salary->week->now()->locale('ar')->translatedFormat('j F Y') }} - {{ now()->addWeek()->locale('ar')->translatedFormat('j F Y')}}</td>
+                                            <td class="text-center">{{ $salary->week->locale('ar')->translatedFormat('j F Y') }} - {{$salary->week->addWeek()->locale('ar')->translatedFormat('j F Y')}}</td>
                                             <td class="text-center">
                                                 <a href="{{ secure_url(route('admin.salaries.edit', ['salary' => $salary])) }}" class="btn btn-success mr-1 p-2" title="{{ __('keywords.edit') }}">
                                                     <i class="fe fe-edit-2"></i>
