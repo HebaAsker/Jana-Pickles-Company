@@ -14,19 +14,19 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         User::updateOrCreate([
-            'email' => "user@admin.com"
+            'email' => "latifaomar123@gmail.com"
         ],[
             "name" => 'Admin',
             "role" => 'admin',
-            "password"=>bcrypt('LaOmarTifa'), //Latifa Omar
+            "password"=>bcrypt('@123latifa'), //Latifa Omar
         ]);
 
         User::updateOrCreate(
-            ['email' => 'cashier@example.com'],
+            ['email' => 'essamomar123@gmail.com'],
             [
                 'name' => 'Cashier User',
                 'role' => 'cashier',
-                'password' => bcrypt('cashierpassword'),
+                'password' => bcrypt('@123essam'),
             ]);
     }
 }
