@@ -22,7 +22,7 @@ Route::name('admin.')
 ->prefix(LaravelLocalization::setLocale() . '/')
 ->middleware(['localeSessionRedirect', 'localizationRedirect', 'localeViewPath'])
 ->group(function () {
-            Route::middleware('auth')->group(function(){
+            Route::middleware('auth:web')->group(function(){
                 Route::middleware('role:admin')->group(function(){
                     Route::get('/', fn() => view('admin.index'))->name('index');
                     // Resource Routes
@@ -66,12 +66,15 @@ Route::name('admin.')
                 Route::get('sell-product', [InvoiceController::class, 'sellpage'])->name('sell-invoice');
                 Route::get('/sell-invoices', [InvoiceController::class, 'showSellInvoices'])->name('invoices.sell.index');
                 Route::get('/sell-invoices/{id}', [InvoiceController::class, 'showSellInvoiceProducts'])->name('invoices.sell.show');
-            });
-            // Livewire Update Route
+                            // Livewire Update Route
             Livewire::setUpdateRoute(function ($handle) {
                 return Route::post('/livewire/update', $handle);
             });
+            });
+            
             require __DIR__ . '/auth.php';
+
+
         });
 
 

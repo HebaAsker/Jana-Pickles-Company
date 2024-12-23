@@ -17,8 +17,7 @@ class AuthenticatedSessionController extends Controller
      */
     public function create(): View
     {
-        return view()->file(resource_path('views/admin/index.blade.php'));
-
+        return view('admin.auth.login');
     }
 
     /**
