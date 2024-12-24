@@ -2,21 +2,23 @@
 
 namespace App\Livewire;
 
-use App\Models\ClinicInformation;
+use Carbon\Carbon;
+use App\Models\Borrow;
+use App\Models\Salary;
 use App\Models\Expense;
 use App\Models\Payment;
-use App\Models\PurchaseInvoice;
 use App\Models\Revenue;
-use App\Models\Salary;
-use App\Models\SaleInvoice;
-use Carbon\Carbon;
 use Livewire\Component;
+use App\Models\SaleInvoice;
+use App\Models\PurchaseInvoice;
+use App\Models\ClinicInformation;
 
 class FinancialOverview extends Component
 {
     public $selectedDate;
     public $revenues;
     public $expenses;
+    public $borrows;
     public $sellInvoices;
     public $salaries;
     public $totalRevenue = 0;
@@ -44,26 +46,27 @@ class FinancialOverview extends Component
     }
 
     public function loadFinancialData($date)
-    {
-        // Fetching the payments (revenues)
-        $this->revenues = Revenue::whereDate('created_at', $date)->get();
+{
+    // Fetching the payments (revenues)
+    $this->revenues = Revenue::whereDate('created_at', $date)->get();
 
-        // Fetching the expenses
-        $this->expenses = Expense::whereDate('created_at', $date)->get();
+    // Fetching the expenses
+    $this->expenses = Expense::whereDate('created_at', $date)->get();
 
+    // Fetching the sell invoices
+    $this->sellInvoices = SaleInvoice::whereDate('created_at', $date)->get();
 
+    // Fetching the salaries
+    $this->salaries = Salary::whereDate('week', $date)->get();
 
-        // Fetching the sell invoices
-        $this->sellInvoices = SaleInvoice::whereDate('created_at', $date)->get();
+    // Fetching the borrows
+    $this->borrows = Borrow::whereDate('created_at', $date)->get();
 
-        // Fetching the sell invoices
-        $this->salaries = Salary::whereDate('week', $date)->get();
-
-        // Calculating totals
-        $this->totalRevenue = $this->revenues->sum('price') + $this->sellInvoices->sum('total_amount');
-        $this->totalExpenses = $this->expenses->sum('price') + $this->salaries->sum('amount');
-        $this->balance = $this->totalRevenue - $this->totalExpenses;
-    }
+    // Calculating totals
+    $this->totalRevenue = $this->revenues->sum('price') + $this->sellInvoices->sum('total_amount');
+    $this->totalExpenses = $this->expenses->sum('price') + $this->salaries->sum('amount') + $this->borrows->sum('amount');
+    $this->balance = $this->totalRevenue - $this->totalExpenses;
+}
 
     public function render()
     {

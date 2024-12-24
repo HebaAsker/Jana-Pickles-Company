@@ -63,6 +63,7 @@
                                 @endif
                             </tbody>
                         </table>
+                        {{ $salaries->render('pagination::bootstrap-4') }}
                     </div>
                 </div>
             </div>

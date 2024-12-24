@@ -37,23 +37,23 @@
                                         <td class="text-center">{{ $borrow->total_borrows }}</td>
                                         <td class="text-center">
                                             <div class="btn-group" role="group" aria-label="borrow Actions">
-                                                <a href="{{ secure_url(route('admin.borrows.show', $borrow->id)) }}" 
-                                                   class="btn btn-primary p-2" 
+                                                <a href="{{ secure_url(route('admin.borrows.show', $borrow->id)) }}"
+                                                   class="btn btn-primary p-2"
                                                    title="{{ __('keywords.show') }}">
                                                     <i class="fe fe-eye"></i>
                                                 </a>
-                                                <a href="{{ secure_url(route('admin.borrows.edit', $borrow->id)) }}" 
-                                                   class="btn btn-success p-2" 
+                                                <a href="{{ secure_url(route('admin.borrows.edit', $borrow->id)) }}"
+                                                   class="btn btn-success p-2"
                                                    title="{{ __('keywords.edit') }}">
                                                     <i class="fe fe-edit-2"></i>
                                                 </a>
-                                                <form action="{{ secure_url(route('admin.borrows.destroy', $borrow->id)) }}" 
-                                                      method="post" 
+                                                <form action="{{ secure_url(route('admin.borrows.destroy', $borrow->id)) }}"
+                                                      method="post"
                                                       class="d-inline">
                                                     @csrf
                                                     @method('delete')
-                                                    <button type="button" 
-                                                            class="btn btn-danger p-2" 
+                                                    <button type="button"
+                                                            class="btn btn-danger p-2"
                                                             title="{{ __('keywords.delete') }}"
                                                             onclick="if(confirm('{{ __('keywords.borrow.confirm_delete') }}')) { this.closest('form').submit(); }">
                                                         <i class="fe fe-trash-2"></i>
@@ -72,9 +72,7 @@
                             @endforelse
                         </tbody>
                     </table>
-                    <div class="mt-3">
-                        {{ $borrows->links() }}
-                    </div>
+                    {{ $borrows->render('pagination::bootstrap-4') }}
                 </div>
             </div>
         </div>

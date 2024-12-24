@@ -62,7 +62,7 @@
                             </tbody>
 
                         </table>
-                        {{ $absences->links() }} <!-- Pagination links -->
+                        {{ $absences->render('pagination::bootstrap-4') }}
                     </div>
                 </div>
             </div> <!-- .col-12 -->

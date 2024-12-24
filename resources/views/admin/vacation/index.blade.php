@@ -62,7 +62,7 @@
                             </tbody>
 
                         </table>
-                        {{ $vacations->links() }} <!-- Pagination links -->
+                        {{ $vacations->render('pagination::bootstrap-4') }}
                     </div>
                 </div>
             </div> <!-- .col-12 -->

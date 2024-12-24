@@ -61,8 +61,5 @@
         </tbody>
     </table>
 
-    <!-- Pagination Links -->
-    <div>
-        {{ $invoices->links() }} <!-- This will render the pagination links -->
-    </div>
+    {{ $invoices->render('pagination::bootstrap-4') }}
 </div>
