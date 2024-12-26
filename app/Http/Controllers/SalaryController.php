@@ -89,4 +89,12 @@ class SalaryController extends Controller
             return redirect()->route('admin.salaries.index')->with('error', __('keywords.not_deleted'));
         }
     }
+
+    public function search(Request $request)
+    {
+        $date = $request->input('date');
+        $salaries = Salary::whereDate('week', $date)->with('employee')->get();
+
+        return response()->json($salaries);
+    }
 }

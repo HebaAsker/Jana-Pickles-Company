@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\PurchaseInvoice;
 use App\Models\SaleInvoice;
 use Illuminate\Http\Request;
+use App\Models\PurchaseInvoice;
+use App\Models\ClinicInformation;
 
 class InvoiceController extends Controller
 {
@@ -39,11 +40,12 @@ class InvoiceController extends Controller
         $invoice = SaleInvoice::with('products')->findOrFail($id);
         return view('admin.sell-invoices.show', compact('invoice'));
     }
-    public function print_invoice($id) 
+    public function print_invoice($id)
     {
         $invoice = SaleInvoice::where('id', $id)->with('products')->first();
+        $clinicInformation = ClinicInformation::first();
 
-        return view('cashier.invoicements.print', compact('invoice'));
-        
+        return view('cashier.invoicements.print', compact('invoice','clinicInformation'));
+
     }
 }

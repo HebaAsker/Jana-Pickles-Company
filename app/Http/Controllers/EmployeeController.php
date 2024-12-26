@@ -92,4 +92,12 @@ class EmployeeController extends Controller
             return redirect()->route('admin.employees.index')->with('error', __('keywords.not_deleted'));
         }
     }
+
+    public function search(Request $request)
+    {
+        $query = $request->input('query');
+        $employees = Employee::where('name', 'like', "%{$query}%")->get();
+
+        return response()->json($employees);
+    }
 }

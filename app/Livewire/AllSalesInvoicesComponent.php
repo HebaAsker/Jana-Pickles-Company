@@ -23,18 +23,18 @@ class AllSalesInvoicesComponent extends Component
     public function removeInvoice($id)
     {
         $invoice = SaleInvoice::with('products')->find($id);
-    
+
         if (!$invoice) {
-            return; 
+            return;
         }
-    
+
         $invoice->products->each(function ($invoiceProduct) {
             $invoiceProduct->increment('quantity', $invoiceProduct->pivot->quantity);
         });
-    
+
         // Delete associated products from the pivot table
         $invoice->products()->detach();
-    
+
         // Delete the invoice itself
         $invoice->delete();
     }
@@ -51,9 +51,12 @@ class AllSalesInvoicesComponent extends Component
     public function render()
     {
         // Use pagination with the SaleInvoice model
-        $invoices = SaleInvoice::with('products')->paginate(10);
+        $invoices = SaleInvoice::with('products')
+        ->whereDate('created_at', today())
+        ->paginate(10);
+
         return view('livewire.all-sales-invoices-component', [
-            'invoices' => $invoices // Pass paginated invoices to the view
+            'invoices' => $invoices
         ]);
     }
 }

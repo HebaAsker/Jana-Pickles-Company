@@ -16,15 +16,8 @@ class ExpenseComponent extends Component
     public function mount()
     {
         $this->categories = ExpenseCategory::all();
-        $this->employees = Employee::all();
     }
 
-    public function updatedCategory()
-    {
-        $this->employees = [];
-        $this->employees = Employee::where('category_id',$this->expencesCategory)->get();
-
-    }
 
     public function render()
     {

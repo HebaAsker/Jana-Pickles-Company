@@ -11,9 +11,10 @@ use Illuminate\Support\Facades\DB;
 
 class ExpenseController extends Controller
 {
-    public function index(Request $request)
+    public function index()
     {
-        return view('admin.expenses.index');
+        $todayExpenses = Expense::whereDate('created_at', today())->get();
+        return view('admin.expenses.index', compact('todayExpenses'));
     }
 
     public function create()

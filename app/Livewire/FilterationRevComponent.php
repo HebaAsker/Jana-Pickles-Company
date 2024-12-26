@@ -37,22 +37,23 @@ class FilterationRevComponent extends Component
     public function render()
     {
         $query = Revenue::query();
-        $this->total_prices = 0;
-        if ($this->year) {
-            $query->whereYear('created_at', $this->year);
-            $this->total_prices = $query->sum('price');
+
+        if (!$this->month && !$this->year) {
+            $query->whereDate('created_at', today());
+        } else {
+            if ($this->year) {
+                $query->whereYear('created_at', $this->year);
+            }
+            if ($this->month) {
+                $query->whereMonth('created_at', $this->month);
+            }
         }
-        if ($this->month) {
-            $query->whereMonth('created_at', $this->month);
-            $this->total_prices = $query->sum('price');
-        }
-        if(!$this->month&&!$this->year){
-            $this->total_prices = Revenue::all()->sum('price');
-        }
-        $expenses = $query->paginate(10);
+
+        $this->total_prices = $query->sum('price'); 
+        $revenues = $query->paginate(10);
 
         return view('livewire.filteration-revenues-component', [
-            'data' => $expenses,
+            'data' => $revenues,
         ]);
     }
 }

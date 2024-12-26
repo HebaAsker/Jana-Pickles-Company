@@ -21,11 +21,11 @@
                     <img class="col-8 mb-1" src="{{ asset('assets/logo.jpeg') }}" alt="لوجو الشركة">
                 </div>
                 <div class="col-8">
-                    <p class="mb-1"><b>المحلة الكبرى - كفر فيلة</b></p>
-                    <p class="mb-1">السجل التجاري : 123456789</p>
+                    <p class="mb-1"><b>{{  $clinicInformation->address ?? 'المحلة الكبرى - كفر فيالة' }}</b></p>
+                    <p class="mb-1">السجل التجاري : 32371</p>
                     <p class="mb-1">بطاقة ضريبية : 716/118/076</p>
                     <p class="mb-1">رقم التسجيل الضريبي : 716/118/076</p>
-                    <p class="mb-1">رقم الهاتف : 0123456789</p>
+                    <p class="mb-1">رقم الهاتف : {{  $clinicInformation->phone_number ?? '01101506007' }}</p>
                 </div>
             </div>
 

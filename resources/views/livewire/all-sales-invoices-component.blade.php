@@ -1,20 +1,24 @@
 <div>
     @if (session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
+    <div class="alert alert-success">
+        {{ session('success') }}
+    </div>
+@endif
 
-    <h2>{{ __('keywords.invoice.control_sale_invoices') }}</h2>
-    <table class="table">
-        <thead>
-            <tr>
-                <th>{{ __('keywords.invoice_number') }}</th>
-                <th>{{ __('keywords.client_name') }}</th>
-                <th>{{ __('keywords.total') }}</th>
-                <th>{{ __('keywords.created_at') }}</th>
-                <th>{{ __('keywords.actions') }}</th>
-            </tr>
-        </thead>
-        <tbody>
+<h3>{{ __('keywords.invoice.control_sale_invoices') }}</h3>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>{{ __('keywords.invoice_number') }}</th>
+            <th>{{ __('keywords.client_name') }}</th>
+            <th>{{ __('keywords.total') }}</th>
+            <th>{{ __('keywords.created_at') }}</th>
+            <th>{{ __('keywords.actions') }}</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if ($invoices->count() > 0)
             @foreach ($invoices as $invoice)
                 <tr>
                     <td>{{ $invoice->id }}</td>
@@ -58,8 +62,9 @@
                     </tr>
                 @endif
             @endforeach
-        </tbody>
-    </table>
+        @endif
+    </tbody>
+</table>
 
-    {{ $invoices->render('pagination::bootstrap-4') }}
+{{ $invoices->render('pagination::bootstrap-4') }}
 </div>

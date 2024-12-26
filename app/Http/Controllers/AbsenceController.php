@@ -16,7 +16,7 @@ class AbsenceController extends Controller
 
         $absences = Employee::select('employees.id', 'employees.name', DB::raw('total_absences.total as total_absences'))
             ->join(
-                DB::raw("(SELECT employee_id, COUNT(*) as total FROM absences WHERE MONTH(created_at) = $current_month GROUP BY employee_id) as total_absences"),
+                DB::raw("(SELECT employee_id, COUNT(*) as total FROM absences WHERE MONTH(date) = $current_month GROUP BY employee_id) as total_absences"),
                 'employees.id',
                 '=',
                 'total_absences.employee_id'
@@ -54,8 +54,8 @@ class AbsenceController extends Controller
         $current_year = Carbon::now()->year;
 
         $employee = $absence->employee;
-        $month_absences = Absence::where('employee_id', $employee->id)->whereMonth('created_at', $current_month)->get();
-        $year_absences = Absence::where('employee_id', $employee->id)->whereYear('created_at', $current_year)->get();
+        $month_absences = Absence::where('employee_id', $employee->id)->whereMonth('date', $current_month)->get();
+        $year_absences = Absence::where('employee_id', $employee->id)->whereYear('date', $current_year)->get();
 
         return view('admin.absence.show', compact('absence', 'employee', 'month_absences', 'year_absences'));
     }
@@ -85,5 +85,23 @@ class AbsenceController extends Controller
         } catch (Exception $th) {
             return redirect()->route('admin.absences.index')->with('error', __('keywords.not_deleted'));
         }
+    }
+
+    public function search(Request $request)
+    {
+        $name = $request->input('name');
+        $current_month = Carbon::now()->month;
+
+        $absences = Employee::select('employees.id', 'employees.name', DB::raw('total_absences.total as total_absences'))
+            ->join(
+                DB::raw("(SELECT employee_id, COUNT(*) as total FROM absences WHERE MONTH(date) = $current_month GROUP BY employee_id) as total_absences"),
+                'employees.id',
+                '=',
+                'total_absences.employee_id'
+            )
+            ->where('employees.name', 'like', "%{$name}%")
+            ->paginate(10);
+
+        return response()->json($absences);
     }
 }

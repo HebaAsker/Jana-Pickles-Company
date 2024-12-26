@@ -46,6 +46,10 @@ Route::name('admin.')
 
                     Route::get('payment/{payment_id}', [PaymentController::class, 'print'])->name('payment.print');
 
+                    Route::get('admin/employees/search', [EmployeeController::class, 'search'])->name('employees.search');
+                    Route::get('admin/salaries/search', [SalaryController::class, 'search'])->name('salaries.search');
+                    Route::get('admin/absences/search', [AbsenceController::class, 'search'])->name('absences.search');
+
                     // Reports and Settings Routes
                     Route::get('reports/DayReport', [FinancialController::class, 'index'])->name('reports.dayreport');
                     Route::get('/settings', [ClinicInformationController::class, 'showSettingsForm'])->name('clinic.settings');
@@ -71,7 +75,7 @@ Route::name('admin.')
                 return Route::post('/livewire/update', $handle);
             });
             });
-            
+
             require __DIR__ . '/auth.php';
 
 

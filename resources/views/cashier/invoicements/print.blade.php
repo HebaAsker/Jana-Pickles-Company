@@ -48,7 +48,7 @@
                 <!-- Right Section -->
                 <div class="col-4 text-right">
                     <h4 class="font-weight-bold">شركة جنا للزيتون والمواد الغذائية</h4>
-                    <p style="margin-bottom:20%;">المحلة الكبرى - كفر فيلة</p>
+                    <p style="margin-bottom:20%;">{{  $clinicInformation->address ?? 'المحلة الكبرى - كفر فيالة' }}</p>
                     <p style="font-size:24px "><b>مطلوب من السيد</b>: {{ $invoice->client->name }}</p>
                 </div>
                 <!-- Center Section -->
@@ -62,7 +62,7 @@
                     <p>السجل التجاري: 123456789</p>
                     <p>بطاقة ضريبية: 716/118/076</p>
                     <p>رقم التسجيل الضريبي: 716/118/076</p>
-                    <p>رقم الهاتف: 0123456789</p>
+                    <p class="mb-1">رقم الهاتف : {{  $clinicInformation->phone_number ?? '01101506007' }}</p>
                     <p><b>التاريخ</b>: {{ $invoice->created_at->format('d / m / Y') }}</p>
                 </div>
             </div>
@@ -94,7 +94,7 @@
                         $total_ginaih_total = 0;
                         $total_geresh_total = 0;
                     @endphp
-            
+
                     @foreach ($invoice->products as $index => $product)
                     <tr>
                         <td>{{ $index + 1 }}</td>
@@ -106,7 +106,7 @@
                         <td>{{ floor($product->pivot->quantity * $product->pivot->price) }}</td>
                         <td>{{ number_format(($product->pivot->quantity * $product->pivot->price - floor($product->pivot->quantity * $product->pivot->price)) * 100, 0) }}</td>
                     </tr>
-            
+
                     @php
                         $total_ginaih += floor($product->pivot->quantity * $product->pivot->price);
                         $total_geresh += number_format(($product->pivot->quantity * $product->pivot->price - floor($product->pivot->quantity * $product->pivot->price)) * 100, 0);
