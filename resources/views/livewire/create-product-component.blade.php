@@ -10,7 +10,7 @@
         <!-- Category Field -->
         <div class="form-group mb-4">
             <label>{{ __('keywords.product.category') }}</label>
-            <select wire:model.live="addcategory" class="form-control" required>
+            <select wire:model.live="addCategory" class="form-control" required>
                 <option value="0">{{ __('keywords.product.select_category') }}</option>
                 @foreach ($categories as $category)
                 <option value="{{ $category->id }}">{{ $category->name }}</option>
@@ -22,7 +22,7 @@
         </div>
         <div class="form-group mb-4">
             <label>سعة المنتج</label>
-            <select wire:model.live="addsubcategory" class="form-control" required>
+            <select wire:model.live="addSubcategory" class="form-control" required>
                 <option value="0">اختر السعة</option>
                 @foreach ($subcategories as $subcategory)
                 <option value="{{ $subcategory->id }}">{{ $subcategory->capacity }}</option>
@@ -36,7 +36,7 @@
         <!-- Product Name Field -->
         <div class="form-group mb-4">
             <label>{{ __('keywords.product.name') }}</label>
-            <select wire:model="add_product" class="form-control" required>
+            <select wire:model="addProduct" class="form-control" required>
                 <option value="">{{ __('keywords.product.select_product') }}</option>
                 @foreach ($products as $product)
                 <option value="{{ $product->id }}" wire:key="product-{{ $product->id }}">{{ $product->name }}</option>
@@ -74,7 +74,7 @@
                     <!-- Category Field -->
                     <div class="form-group mb-4">
                         <label>{{ __('keywords.product.category') }}</label>
-                        <select wire:model="category" class="form-control" required>
+                        <select wire:model.live="category" class="form-control" required>
                             <option value="">{{ __('keywords.product.select_category') }}</option>
                             @foreach ($categories as $category)
                             <option value="{{ $category->id }}">{{ $category->name }}</option>
@@ -86,7 +86,7 @@
                     </div>
                     <div class="form-group mb-4">
                         <label>سعة الفئة</label>
-                        <select wire:model="subcategory" class="form-control" required>
+                        <select wire:model.live="subcategory" class="form-control" required>
                             <option value="">اختر السعة</option>
                             @foreach ($subcategories as $subcategory)
                             <option value="{{ $subcategory->id }}">{{ $subcategory->capacity }}</option>

@@ -11,7 +11,7 @@ class Product extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'quantity', 'status', 'category_id'];
+    protected $fillable = ['name', 'quantity', 'status', 'category_id','sub_category_id'];
 
     public function category()
     {
