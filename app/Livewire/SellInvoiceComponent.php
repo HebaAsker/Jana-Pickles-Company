@@ -65,9 +65,9 @@ class SellInvoiceComponent extends Component
     public function addProduct()
 {
     if ($this->product) {
-        $product = Product::find($this->product);
-        if ($product) { // Check if product exists
-            $capacity = $product->capacity ?? 'N/A'; 
+        $product = Product::with('subcategory')->find($this->product);
+        if ($product) {
+            $capacity = $product->subcategory ? $product->subcategory->capacity : 'N/A';
 
             if ($this->editIndex !== null) {
                 // Edit existing product
@@ -88,7 +88,7 @@ class SellInvoiceComponent extends Component
                     'name' => $product->name,
                     'price' => $this->price,
                     'quantity' => $this->quantity,
-                    'capacity' => $capacity, // Include capacity
+                    'capacity' => $capacity,
                     'total' => $this->price * $this->quantity,
                 ];
             }

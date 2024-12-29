@@ -21,7 +21,11 @@
         @if ($invoices->count() > 0)
             @foreach ($invoices as $invoice)
                 <tr>
-                    <td>{{ $invoice->id }}</td>
+                    <td>
+                        <a href="{{ route('invoice.print', ['id' => $invoice->id]) }}">
+                            {{ $invoice->id }}
+                        </a>
+                    </td>
                     <td>{{ $invoice->client->name }}</td>
                     <td>{{ number_format($invoice->total_amount, 2) }}</td>
                     <td>{{ $invoice->created_at->format('Y-m-d') }}</td>

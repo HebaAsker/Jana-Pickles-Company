@@ -80,7 +80,7 @@
                 @foreach ($addedProducts as $index => $product)
                     <tr>
                         <td class="text-center">{{ $product['name'] }}</td>
-                        <td class="text-center">{{ $product->subcategory->capacity }}</td>
+                        <td class="text-center">{{ $product['capacity'] }}</td>
                         <td class="text-center">{{ $product['quantity'] }}</td>
                         <td class="text-center">{{ $product['price'] . ' ' . __('keywords.currency') }}</td>
                         <td class="text-center">{{ $product['total'] . ' ' . __('keywords.currency') }}</td>

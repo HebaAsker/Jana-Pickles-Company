@@ -14,7 +14,7 @@ class SaleInvoice extends Model
     {
         return $this->belongsToMany(Product::class, 'sale_invoice_products')
         ->withPivot(['quantity', 'price']);
-    }   
+    }
 
     public function client()
     {

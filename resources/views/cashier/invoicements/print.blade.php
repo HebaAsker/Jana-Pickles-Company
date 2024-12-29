@@ -12,6 +12,9 @@
             font-family: 'Arial', sans-serif;
             margin: 0;
             padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             background-color: #fff;
         }
 
@@ -72,6 +75,7 @@
                 <div class="col-4 text-center">
                     <h4 class="font-weight-bold">فاتورة مبيعات</h4>
                     <p><b>فاتورة رقم</b>: {{ $invoice->id }}</p>
+                    <p>{{ $invoice->created_at->format('d / m / Y') }}</p>
                 </div>
                 <!-- Left Section -->
                 <div class="col-4 text-left">
@@ -81,7 +85,6 @@
                     <p>رقم التسجيل الضريبي : 716/118/076</p>
                     <p>رقم قيد الصادرات : 716/118/076</p>
                     <p class="mb-1">رقم الهاتف : {{  $clinicInformation->phone_number ?? '01101506007' }}</p>
-                    <p><b>التاريخ</b>: {{ $invoice->created_at->format('d / m / Y') }}</p>
                 </div>
             </div>
         </div>
