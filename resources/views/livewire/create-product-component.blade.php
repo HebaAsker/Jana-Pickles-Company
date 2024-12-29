@@ -20,6 +20,18 @@
             <small class="text-danger">{{ $message }}</small>
             @enderror
         </div>
+        <div class="form-group mb-4">
+            <label>سعة المنتج</label>
+            <select wire:model.live="addsubcategory" class="form-control" required>
+                <option value="0">اختر السعة</option>
+                @foreach ($subcategories as $subcategory)
+                <option value="{{ $subcategory->id }}">{{ $subcategory->capacity }}</option>
+                @endforeach
+            </select>
+            @error('addsubcategory')
+            <small class="text-danger">{{ $message }}</small>
+            @enderror
+        </div>
 
         <!-- Product Name Field -->
         <div class="form-group mb-4">
@@ -72,6 +84,18 @@
                         <small class="text-danger">{{ $message }}</small>
                         @enderror
                     </div>
+                    <div class="form-group mb-4">
+                        <label>سعة الفئة</label>
+                        <select wire:model="subcategory" class="form-control" required>
+                            <option value="">اختر السعة</option>
+                            @foreach ($subcategories as $subcategory)
+                            <option value="{{ $subcategory->id }}">{{ $subcategory->capacity }}</option>
+                            @endforeach
+                        </select>
+                        @error('category')
+                        <small class="text-danger">{{ $message }}</small>
+                        @enderror
+                    </div>
 
                     <!-- Product Name Field -->
                     <div class="form-group mb-4">
@@ -93,7 +117,7 @@
                 </div>
                 <div class="modal-footer">
                     <button wire:click="save" class="btn btn-primary">{{ __('keywords.save') }}</button>
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('Close') }}</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">الغاء</button>
                 </div>
             </div>
         </div>

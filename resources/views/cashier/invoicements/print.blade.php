@@ -14,9 +14,25 @@
             padding: 0;
             background-color: #fff;
         }
+
         .container {
             width: 100%;
             margin: 0;
+        }
+
+
+
+        table {
+            border-collapse: collapse;
+            table-layout: fixed;
+            width: 100%;
+
+        }
+
+        th,
+        td {
+            border: 1px solid #a0a0a0;
+            padding: 8px;
         }
         .invoice-header {
             text-align: center;
@@ -47,7 +63,8 @@
             <div class="row align-items-center">
                 <!-- Right Section -->
                 <div class="col-4 text-right">
-                    <h4 class="font-weight-bold">شركة جنا للزيتون والمواد الغذائية</h4>
+                    <h1 class="font-weight-bold" style="font-size: 96px">شركة جنا</h1>
+                    <h3 class="font-weight-bold"> للزيتون والمواد الغذائية</h3>
                     <p style="margin-bottom:20%;">{{  $clinicInformation->address ?? 'المحلة الكبرى - كفر فيالة' }}</p>
                     <p style="font-size:24px "><b>مطلوب من السيد</b>: {{ $invoice->client->name }}</p>
                 </div>
@@ -59,9 +76,10 @@
                 <!-- Left Section -->
                 <div class="col-4 text-left">
                     <img src="{{ asset('assets/logo.jpeg') }}" alt="لوجو الشركة" class="company-logo img-fluid rounded">
-                    <p>السجل التجاري: 123456789</p>
-                    <p>بطاقة ضريبية: 716/118/076</p>
-                    <p>رقم التسجيل الضريبي: 716/118/076</p>
+                    <p>السجل التجاري : 42371</p>
+                    <p>بطاقة ضريبية : 716/118/076</p>
+                    <p>رقم التسجيل الضريبي : 716/118/076</p>
+                    <p>رقم قيد الصادرات : 716/118/076</p>
                     <p class="mb-1">رقم الهاتف : {{  $clinicInformation->phone_number ?? '01101506007' }}</p>
                     <p><b>التاريخ</b>: {{ $invoice->created_at->format('d / m / Y') }}</p>
                 </div>
@@ -75,6 +93,7 @@
                     <tr>
                         <th rowspan="2">مسلسل</th>
                         <th rowspan="2">الفئة</th>
+                        <th rowspan="2">السعة</th>
                         <th rowspan="2">الصنف</th>
                         <th rowspan="2">الكمية</th>
                         <th colspan="2">السعر للقطعة</th>
@@ -99,6 +118,7 @@
                     <tr>
                         <td>{{ $index + 1 }}</td>
                         <td>{{ $product->category->name }}</td>
+                        <td>{{ $product->subcategory->capacity }}</td>
                         <td>{{ $product->name }}</td>
                         <td>{{ $product->pivot->quantity }}</td>
                         <td>{{ floor($product->pivot->price) }}</td>

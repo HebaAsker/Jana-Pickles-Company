@@ -17,6 +17,10 @@ class Product extends Model
     {
         return $this->belongsTo(ProductCategory::class, 'category_id', 'id');
     }
+    public function subcategory()
+    {
+        return $this->belongsTo(ProductSubCategory::class, 'sub_category_id', 'id');
+    }
 
     public function saleInvoiceProducts()
     {

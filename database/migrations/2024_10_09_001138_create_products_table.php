@@ -17,6 +17,7 @@ return new class extends Migration
             $table->integer('quantity');
             $table->enum('status', ['in_stock', 'out_of_stock'])->default('in_stock');
             $table->foreignId('category_id')->constrained('product_categories')->onDelete('restrict');
+            $table->foreignId('sub_category_id')->constrained('product_sub_categories')->onDelete('restrict');
             $table->timestamps();
         });
     }

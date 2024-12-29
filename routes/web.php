@@ -1,9 +1,9 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use Livewire\Livewire;
+use Illuminate\Support\Facades\Route;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
-use App\Http\Controllers\{AbsenceController, BackupController, BorrowController, CategoryController, ClientController, ClinicInformationController, EmployeeController, ExpenseCategoriesController, ExpenseController, FinancialController, InvoiceController, PaymentController, ProductCategoryController, ProductController,SalaryController, ReportController, VacationController,RevenueController};
+use App\Http\Controllers\{AbsenceController, BackupController, BorrowController, CategoryController, ClientController, ClinicInformationController, EmployeeController, ExpenseCategoriesController, ExpenseController, FinancialController, InvoiceController, PaymentController, ProductCategoryController, ProductController, ProductSubCategoryController, SalaryController, ReportController, VacationController,RevenueController};
 
 /*
 |--------------------------------------------------------------------------
@@ -16,7 +16,7 @@ use App\Http\Controllers\{AbsenceController, BackupController, BorrowController,
 */
 
 Route::post('/backup', [BackupController::class, 'createBackup'])->name('backup.create');
-Route::get('/print_invoice/{id}',[InvoiceController::class,'print_invoice']);
+Route::get('/print_invoice/{id}',[InvoiceController::class,'print_invoice'])->name('invoice.print');
 // Start admin routes
 Route::name('admin.')
 ->prefix(LaravelLocalization::setLocale() . '/')
@@ -34,6 +34,7 @@ Route::name('admin.')
                         'expenses' => ExpenseController::class,
                         'revenues' => RevenueController::class,
                         'categories' => ProductCategoryController::class,
+                        'subcategories' => ProductSubCategoryController::class,
                         'products' => ProductController::class,
                         'employees' => EmployeeController::class,
                         'salaries' => SalaryController::class,

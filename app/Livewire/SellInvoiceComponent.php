@@ -2,10 +2,10 @@
 
 namespace App\Livewire;
 
-use App\Models\Category;
 use App\Models\Client;
 use App\Models\Product;
 use App\Models\ProductCategory;
+use App\Models\ProductSubCategory;
 use App\Models\SaleInvoice;
 use App\Models\SaleInvoiceProduct;
 use Livewire\Component;
@@ -15,6 +15,7 @@ class SellInvoiceComponent extends Component
     public $customerNames;
     public $customerName;
     public $category;
+    public $subcategory;
     public $product;
     public $actule_quantity;
     public $quantity;
@@ -32,11 +33,16 @@ class SellInvoiceComponent extends Component
         $this->button_config = __('keywords.add_product');
         $this->customerNames = Client::all();
         $this->categories = ProductCategory::all();
+        $this->subCategories = ProductSubCategory::all();
         $this->products = [];
     }
     public function updatedCategory()
     {
         $this->products = Product::where('category_id',$this->category)->get();
+    }
+    public function updatedSubCategory()
+    {
+        $this->products = Product::where('sub_category_id',$this->subcategory)->get();
     }
 
     public function updatedProduct($value)
@@ -57,9 +63,12 @@ class SellInvoiceComponent extends Component
     }
 
     public function addProduct()
-    {
-        if ($this->product) {
-            $product = Product::find($this->product);
+{
+    if ($this->product) {
+        $product = Product::find($this->product);
+        if ($product) { // Check if product exists
+            $capacity = $product->capacity ?? 'N/A'; 
+
             if ($this->editIndex !== null) {
                 // Edit existing product
                 $this->addedProducts[$this->editIndex] = [
@@ -67,17 +76,19 @@ class SellInvoiceComponent extends Component
                     'name' => $product->name,
                     'price' => $this->price,
                     'quantity' => $this->quantity,
+                    'capacity' => $capacity,
                     'total' => $this->price * $this->quantity,
                 ];
-                $this->editIndex = null; // reset index after edit
+                $this->editIndex = null; // Reset index after edit
                 $this->button_config = __('keywords.add_product');
-                } else {
+            } else {
                 // Add new product
                 $this->addedProducts[] = [
                     'id' => $this->product,
                     'name' => $product->name,
                     'price' => $this->price,
                     'quantity' => $this->quantity,
+                    'capacity' => $capacity, // Include capacity
                     'total' => $this->price * $this->quantity,
                 ];
             }
@@ -85,6 +96,7 @@ class SellInvoiceComponent extends Component
             $this->reset(['product', 'quantity', 'price']);
         }
     }
+}
 
     public function editProduct($index)
     {

@@ -33,6 +33,14 @@
                 </select>
             </div>
             <div class="col-md-2">
+                <select class="form-control" wire:model.live="subcategory">
+                    <option value="0">اختر السعة</option>
+                    @foreach ($subCategories as $subcategory)
+                        <option value="{{ $subcategory->id }}">{{ $subcategory->capacity }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="col-md-2">
                 <select class="form-control" wire:model.live="product">
                     <option value="0">{{__('keywords.select_product') }}</option>
                     @foreach ($products as $product)
@@ -61,6 +69,7 @@
             <thead class="thead-dark">
                 <tr>
                     <th class="text-center" scope="col">{{__('keywords.product_name') }}</th>
+                    <th class="text-center" scope="col">سعة المنتج</th>
                     <th class="text-center" scope="col">{{__('keywords.quantity') }}</th>
                     <th class="text-center" scope="col">{{__('keywords.price') }}</th>
                     <th class="text-center" scope="col">{{__('keywords.total') }}</th>
@@ -71,6 +80,7 @@
                 @foreach ($addedProducts as $index => $product)
                     <tr>
                         <td class="text-center">{{ $product['name'] }}</td>
+                        <td class="text-center">{{ $product->subcategory->capacity }}</td>
                         <td class="text-center">{{ $product['quantity'] }}</td>
                         <td class="text-center">{{ $product['price'] . ' ' . __('keywords.currency') }}</td>
                         <td class="text-center">{{ $product['total'] . ' ' . __('keywords.currency') }}</td>
@@ -115,7 +125,7 @@
             iframe.style.position = 'absolute';
             iframe.style.width = '0';
             iframe.style.height = '0';
-            iframe.style.border = 'none'; 
+            iframe.style.border = 'none';
             iframe.style.visibility = 'hidden';
 
             // Set the iframe's source to the Laravel route

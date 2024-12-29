@@ -26,6 +26,7 @@ class ProductRequest extends FormRequest
             'price' => 'required|numeric',
             'status' => 'nullable|in:in_stock,out_of_stock',
             'category_id' => 'required|exists:product_categories,id',
+            'sub_category_id' => 'required|exists:product_sub_categories,id',
         ];
     }
 

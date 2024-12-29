@@ -99,7 +99,7 @@
                             <span class="ml-1 item-text">{{ __('keywords.borrow.add_new_borrow') }}</span>
                         </a>
                     </li>
-                   
+
                     <li class="nav-item">
                         <a class="nav-link pl-3" href="{{ route('admin.vacations.index') }}">
                             <span class="ml-1 item-text">{{ __('keywords.vacation.all') }}</span>
@@ -217,7 +217,27 @@
                     </li>
                 </ul>
             </li>
-
+            {{-- Product Sub Categories --}}
+            <li class="nav-item dropdown">
+                <a class="dropdown-toggle nav-link" data-toggle="collapse" href="#SubCategory">
+                    <i class="fe fe-box fe-16"></i> <!-- Updated icon to fe-box -->
+                    <span class="ml-3 item-text">{{ __('keywords.subcategory.index') }}</span>
+                </a>
+                <ul class="collapse list-unstyled pl-4 w-100" id="SubCategory">
+                    {{-- Subcategories Table --}}
+                    <li class="nav-item">
+                        <a class="nav-link pl-3" href="{{ route('admin.subcategories.index') }}">
+                            <span class="ml-1 item-text">{{ __('keywords.subcategory.all') }}</span>
+                        </a>
+                    </li>
+                    {{-- Add New Subcategory --}}
+                    <li class="nav-item">
+                        <a class="nav-link pl-3" href="{{ route('admin.subcategories.create') }}">
+                            <span class="ml-1 item-text">{{ __('keywords.subcategory.add_new_subcategory') }}</span>
+                        </a>
+                    </li>
+                </ul>
+            </li>
 
             {{-- Products --}}
             <li class="nav-item dropdown">

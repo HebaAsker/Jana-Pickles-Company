@@ -238,7 +238,7 @@ return [
             /*
              * If this is an empty string, the name field on the webhook will be used.
              */
-            'username' => 'French Center',
+            'username' => 'Jana Pickles',
 
             /*
              * If this is an empty string, the avatar on the webhook will be used.

@@ -332,6 +332,23 @@ return [
         'created' => 'تم الإنشاء بنجاح',
     ],
 
+    // Subcategory Words
+    'subcategory' => [
+        'all' => 'جدول الفئات الفرعية',
+        'index' => 'الفئات الفرعية',
+        'name' => 'اسم الفئة الفرعية',
+        'category' => 'الفئة الرئيسية',
+        'actions' => 'الإجراءات',
+        'add_new_subcategory' => 'إضافة فئة فرعية جديدة',
+        'submit' => 'إرسال',
+        'update' => 'تحديث الفئة الفرعية',
+        'show_subcategory' => 'عرض الفئة الفرعية',
+        'subcategory_details' => 'تفاصيل الفئة الفرعية',
+        'no_subcategories_found' => 'لم يتم العثور على فئات فرعية',
+        'select_category' => 'اختر الفئة',
+        'created' => 'تم انشاء سعة جديدة'
+    ],
+
     // Absence
     'absence' => [
         'all' => 'جدول غياب الموظفين',
@@ -464,6 +481,8 @@ return [
         'subcategories' => 'الفئات الفرعية',
         'no_subcategories' => 'لا توجد فئات فرعية',
         'created' => 'تم الإنشاء بنجاح',
+        'deleted' => 'تم الحذف',
+        'updated' => 'تم التعديل بنجاح'
     ],
 
     // Product Words
@@ -477,7 +496,7 @@ return [
         'category' => 'الفئة',
         'sub_category' => 'الفئة الفرعية',
         'price' => 'السعر',
-        'quantity' => 'الكمية بالكيلو',
+        'quantity' => 'كمية المنتج',
         'images' => 'الصور',
         'description' => 'الوصف',
         'actions' => 'الإجراءات',

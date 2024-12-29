@@ -25,6 +25,7 @@
                                     <th class="text-center text-dark" width="5%">ID</th>
                                     <th class="text-center text-dark">{{ __('keywords.product.name') }}</th>
                                     <th class="text-center text-dark">{{ __('keywords.product.category') }}</th>
+                                    <th class="text-center text-dark">سعة المنتج</th>
                                     <th class="text-center text-dark">{{ __('keywords.product.quantity') }}</th>
                                     <th class="text-center text-dark" width="15%">{{ __('keywords.product.actions') }}</th>
                                 </tr>
@@ -36,6 +37,7 @@
                                             <td class="text-center">{{ $product->id }}</td>
                                             <td class="text-center">{{ $product->name }}</td>
                                             <td class="text-center">{{ $product->category->name }}</td>
+                                            <td class="text-center">{{ $product->subcategory->capacity }}</td>
                                             <td class="text-center">{{ $product->quantity }}</td>
                                             <td class="text-center">
                                                 <div class="d-flex justify-content-center">
