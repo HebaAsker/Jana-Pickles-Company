@@ -36,7 +36,6 @@ class ClientController extends Controller
     {
         $data = $request->validated();
         $c = Client::create($data);
-        $c->created_at = $request->created_at;
         $c->save();
         return to_route('admin.client.index')->with('success', __('keywords.client.added'));
     }

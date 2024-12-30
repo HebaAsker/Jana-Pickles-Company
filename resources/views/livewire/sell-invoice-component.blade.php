@@ -1,6 +1,29 @@
 <div>
     <!-- الجزء العلوي: حقول الإدخال -->
     <div class="container">
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <select class="form-control" wire:model="invoiceCompany">
+                    <option selected value="">اختر اسم الشركة</option>
+                    <option selected value="شركة جنا">شركة جنا</option>
+                    <option value="شركة رافى">شركة رافى</option>                    
+                </select>
+                @error('invoiceCompany')
+                    <small class="text-danger">{{ $message }}</small>
+                @enderror
+            </div>
+            <div class="col-md-6">
+                <select class="form-control" wire:model.live="customerName">
+                    <option value="0">{{__('keywords.select_consumer') }}</option>
+                    @foreach ($customerNames as $customerName)
+                        <option value="{{ $customerName->id }}">{{ $customerName->name }}</option>
+                    @endforeach
+                </select>
+                @error('customerName')
+                    <small class="text-danger">{{ $message }}</small>
+                @enderror
+            </div>
+        </div>
         <div class="row">
             @if (session('error'))
                 <script>
@@ -13,18 +36,7 @@
                     });
                 </script>
             @endif
-            <div class="col-md-2">
-                <select class="form-control" wire:model.live="customerName">
-                    <option value="0">{{__('keywords.select_consumer') }}</option>
-                    @foreach ($customerNames as $customerName)
-                        <option value="{{ $customerName->id }}">{{ $customerName->name }}</option>
-                    @endforeach
-                </select>
-                @error('customerName')
-                    <small class="text-danger">{{ $message }}</small>
-                @enderror
-            </div>
-            <div class="col-md-2">
+            <div class="col-md-3">
                 <select class="form-control" wire:model.live="category">
                     <option value="0">{{__('keywords.select_category') }}</option>
                     @foreach ($categories as $category)
@@ -40,7 +52,7 @@
                     @endforeach
                 </select>
             </div>
-            <div class="col-md-2">
+            <div class="col-md-3">
                 <select class="form-control" wire:model.live="product">
                     <option value="0">{{__('keywords.select_product') }}</option>
                     @foreach ($products as $product)

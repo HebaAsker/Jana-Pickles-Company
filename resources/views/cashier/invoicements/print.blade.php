@@ -66,7 +66,7 @@
             <div class="row align-items-center">
                 <!-- Right Section -->
                 <div class="col-4 text-right">
-                    <h1 class="font-weight-bold" style="font-size: 96px">شركة جنا</h1>
+                    <h1 class="font-weight-bold" style="font-size: 96px">{{$invoice->company_name}}</h1>
                     <h3 class="font-weight-bold"> للزيتون والمواد الغذائية</h3>
                     <p style="margin-bottom:20%;">{{  $clinicInformation->address ?? 'المحلة الكبرى - كفر فيالة' }}</p>
                     <p style="font-size:24px "><b>مطلوب من السيد</b>: {{ $invoice->client->name }}</p>
@@ -140,7 +140,7 @@
                 </tbody>
                 <tfoot>
                     <tr>
-                        <td colspan="6" class="text-center">الإجمالي</td>
+                        <td colspan="7" class="text-center">الإجمالي</td>
                         <td>{{ floor($total_ginaih_total) }}</td>
                         <td>{{ number_format($total_geresh_total, 0) }}</td>
 

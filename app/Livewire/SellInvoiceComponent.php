@@ -27,6 +27,7 @@ class SellInvoiceComponent extends Component
     public $editIndex = null;
     public $button_config = null;
     public $invoiceId = null;
+    public $invoiceCompany;
 
     public function mount()
     {
@@ -101,7 +102,6 @@ class SellInvoiceComponent extends Component
     public function editProduct($index)
     {
         $product = $this->addedProducts[$index];
-
         $this->product = $product['id'];
         $this->quantity = $product['quantity'];
         $this->price = $product['price'];
@@ -120,16 +120,20 @@ class SellInvoiceComponent extends Component
 
         $this->validate([
             'customerName' => 'required|exists:clients,id',
+            'invoiceCompany' => 'required',
         ]);
 
         $totalAmount = array_reduce($this->addedProducts, function ($carry, $product) {
             return $carry + ($product['price'] * $product['quantity']);
         }, 0);
 
+
+        // dd($this->invoiceCompany);
         // Save the invoice
         $invoice = SaleInvoice::create([
             'client_id' => $this->customerName,
             'total_amount' => $totalAmount,
+            'company_name' => $this->invoiceCompany,
         ]);
 
         // Save the products

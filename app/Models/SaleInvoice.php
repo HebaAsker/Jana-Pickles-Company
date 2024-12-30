@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class SaleInvoice extends Model
 {
     use HasFactory;
-    protected $fillable = ['client_id', 'total_amount'];
+    protected $fillable = ['client_id', 'total_amount','company_name'];
 
     public function products()
     {
