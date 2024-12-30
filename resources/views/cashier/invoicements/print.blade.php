@@ -5,9 +5,6 @@
     <title>فاتورة مبيعات</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        /* Set up A4 paper dimensions for printing */
-
-        /* General Styles for A4 Printing */
         body {
             font-family: 'Arial', sans-serif;
             margin: 0;
@@ -23,13 +20,10 @@
             margin: 0;
         }
 
-
-
         table {
             border-collapse: collapse;
             table-layout: fixed;
             width: 100%;
-
         }
 
         th,
@@ -94,56 +88,38 @@
             <table class="table table-bordered invoice-table">
                 <thead class="thead-light">
                     <tr>
-                        <th rowspan="2">مسلسل</th>
-                        <th rowspan="2">الفئة</th>
-                        <th rowspan="2">السعة</th>
-                        <th rowspan="2">الصنف</th>
-                        <th rowspan="2">الكمية</th>
-                        <th colspan="2">السعر للقطعة</th>
-                        <th colspan="2">الإجمالي</th>
-                    </tr>
-                    <tr>
-                        <th>جنيه</th>
-                        <th>قرش</th>
-                        <th>جنيه</th>
-                        <th>قرش</th>
+                        <th>مسلسل</th>
+                        <th>الصنف</th>
+                        <th>السعة</th>
+                        <th>الكمية</th>
+                        <th>السعر (جنيه)</th>
+                        <th>الإجمالي (جنيه)</th>
                     </tr>
                 </thead>
                 <tbody>
                     @php
                         $total_ginaih = 0;
-                        $total_geresh = 0;
-                        $total_ginaih_total = 0;
-                        $total_geresh_total = 0;
                     @endphp
 
                     @foreach ($invoice->products as $index => $product)
                     <tr>
                         <td>{{ $index + 1 }}</td>
-                        <td>{{ $product->category->name }}</td>
-                        <td>{{ $product->subcategory->capacity }}</td>
                         <td>{{ $product->name }}</td>
+                        <td>{{ $product->subcategory->capacity }}</td>
                         <td>{{ $product->pivot->quantity }}</td>
-                        <td>{{ floor($product->pivot->price) }}</td>
-                        <td>{{ number_format(($product->pivot->price - floor($product->pivot->price)) * 100, 0) }}</td>
-                        <td>{{ floor($product->pivot->quantity * $product->pivot->price) }}</td>
-                        <td>{{ number_format(($product->pivot->quantity * $product->pivot->price - floor($product->pivot->quantity * $product->pivot->price)) * 100, 0) }}</td>
+                        <td>{{ number_format($product->pivot->price, 2) }}</td>
+                        <td>{{ number_format($product->pivot->quantity * $product->pivot->price, 2) }}</td>
                     </tr>
 
                     @php
-                        $total_ginaih += floor($product->pivot->quantity * $product->pivot->price);
-                        $total_geresh += number_format(($product->pivot->quantity * $product->pivot->price - floor($product->pivot->quantity * $product->pivot->price)) * 100, 0);
-                        $total_ginaih_total += floor($product->pivot->price) * $product->pivot->quantity;
-                        $total_geresh_total += number_format(($product->pivot->price - floor($product->pivot->price)) * 100, 0) * $product->pivot->quantity;
+                        $total_ginaih += $product->pivot->quantity * $product->pivot->price;
                     @endphp
                     @endforeach
                 </tbody>
                 <tfoot>
                     <tr>
-                        <td colspan="7" class="text-center">الإجمالي</td>
-                        <td>{{ floor($total_ginaih_total) }}</td>
-                        <td>{{ number_format($total_geresh_total, 0) }}</td>
-
+                        <td colspan="5" class="text-center">الإجمالي</td>
+                        <td>{{ number_format($total_ginaih, 2) }}</td>
                     </tr>
                 </tfoot>
             </table>
